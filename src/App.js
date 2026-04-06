@@ -23,475 +23,477 @@ const WEEKLY_TASKS = {
 
 const PHOTO_DAYS = [1, 7, 14, 30];
 
-// ── HAIRSTYLE DATABASE ────────────────────────────────────────────────────────
-// Keyed by faceShape, each entry is an array of style objects
-// Each style has: name, desc, barberScript, products, tags (hair types it suits)
+// ── HAIRSTYLE DATABASE ────────────────────────────────────────────────────
+// Each style has: name, desc, barberScript, products, tags (hair types), length
 const HAIRSTYLE_DB = {
   Oval: [
     {
       name: "Textured Quiff",
-      emoji: "✦",
-      desc: "Volume on top swept back with natural movement. One of the most versatile cuts for any occasion.",
-      barberScript: "I want a textured quiff — longer on top with texture through it, tapered sides faded to a 2 guard. Keep the fringe long enough to sweep back.",
+      desc: "Volume on top swept back with natural movement. Versatile for any occasion.",
+      barberScript: "I want a textured quiff — longer on top with texture through it, tapered sides. Keep the fringe long enough to sweep back.",
       products: ["Matte clay (medium hold)", "Sea salt spray for texture"],
       tags: ["1B","1C","2A","2B"],
+      length: "short",
       searchQuery: "textured quiff hairstyle men",
     },
     {
-      name: "Undercut + Slick Back",
-      emoji: "✦",
-      desc: "Shaved or very short sides with longer top swept straight back. Clean, sharp, confident.",
-      barberScript: "I want an undercut — disconnected, skin fade on the sides, keep plenty of length on top so I can slick it back. Taper the neckline.",
-      products: ["High-shine pomade", "Light holding spray to lock it"],
-      tags: ["1A","1B","1C","2A"],
-      searchQuery: "undercut slick back hairstyle men",
-    },
-    {
       name: "French Crop",
-      emoji: "✦",
-      desc: "Short textured top with a horizontal fringe sitting just above the eyebrows. Low maintenance, always looks intentional.",
-      barberScript: "I want a French crop — textured top with the fringe cut straight across just above my brows. Fade the sides to a 2 guard, skin fade at the bottom.",
+      desc: "Short textured top with a horizontal fringe just above the eyebrows. Low maintenance, always intentional.",
+      barberScript: "I want a French crop — textured top with the fringe cut straight across just above my brows. Taper the sides.",
       products: ["Matte clay for texture", "Light pomade for fringe control"],
       tags: ["1A","1B","1C","2A","2B"],
+      length: "short",
       searchQuery: "French crop haircut men",
     },
     {
       name: "Buzz Cut",
-      emoji: "✦",
-      desc: "Uniform short length all over. The purest, most effortless cut. Works especially well with strong bone structure.",
-      barberScript: "I want a buzz cut — number 3 on top, number 2 on the sides, number 1 faded at the bottom. Taper the neckline, don't block it.",
+      desc: "Uniform short length all over. The purest, most effortless cut.",
+      barberScript: "I want a buzz cut — number 3 on top, number 2 on the sides, number 1 at the bottom. Taper the neckline.",
       products: ["Scalp moisturiser", "Light SPF for exposed scalp"],
       tags: ["1A","1B","1C"],
+      length: "short",
       searchQuery: "buzz cut hairstyle men",
     },
     {
       name: "Side Part",
-      emoji: "✦",
-      desc: "Classic, timeless. A clean parted look that works from casual to formal. Always looks groomed.",
-      barberScript: "I want a classic side part — longer on top, taper the sides, fade to a 2 guard. I'll part it naturally to the left/right.",
+      desc: "Classic, timeless. A clean parted look that works from casual to formal.",
+      barberScript: "I want a classic side part — longer on top, taper the sides. I'll part it naturally.",
       products: ["Medium-hold pomade", "Fine-tooth comb to set the part"],
       tags: ["1A","1B","1C","2A"],
+      length: "short",
       searchQuery: "side part hairstyle men classic",
     },
     {
-      name: "Medium Length with Layers",
-      emoji: "✦",
-      desc: "Hits between the ear and shoulder. Layers add movement and prevent bulkiness. Works with natural texture.",
-      barberScript: "I want medium-length hair with layers cut into it for movement. Keep the length around the jaw, point-cut the ends — don't blunt-cut.",
-      products: ["Light cream for definition", "Argan oil for ends"],
-      tags: ["2A","2B","2C","3A"],
-      searchQuery: "medium length layered hair men",
+      name: "Undercut + Slick Back",
+      desc: "Short sides with longer top swept straight back. Clean, sharp, confident.",
+      barberScript: "I want an undercut — disconnected, close on the sides, keep plenty of length on top so I can slick it back.",
+      products: ["High-shine pomade", "Light holding spray"],
+      tags: ["1A","1B","1C","2A"],
+      length: "medium",
+      searchQuery: "undercut slick back hairstyle men",
     },
     {
       name: "Curtain Fringe",
-      emoji: "✦",
-      desc: "Centre-parted fringe that falls on either side of the face. Soft, modern, extremely popular right now.",
-      barberScript: "I want curtains — centre part, longer fringe falling on both sides of my face. Keep the sides soft, not faded too high.",
-      products: ["Light hold cream", "Round brush blow-dry for the parted shape"],
+      desc: "Centre-parted fringe that falls on either side of the face. Soft, modern, extremely popular.",
+      barberScript: "I want curtains — centre part, longer fringe falling on both sides of my face. Keep the sides soft.",
+      products: ["Light hold cream", "Round brush blow-dry for shape"],
       tags: ["1B","1C","2A","2B","2C"],
+      length: "medium",
       searchQuery: "curtain fringe hairstyle men",
     },
     {
       name: "Pompadour",
-      emoji: "✦",
-      desc: "Height and volume at the front, swept upward and back. Dramatic, bold, and extremely well-structured.",
-      barberScript: "I want a pompadour — volume and height at the front, fade on the sides to a 1 guard. Keep the top long enough to build the height.",
+      desc: "Height and volume at the front, swept upward and back. Bold and extremely well-structured.",
+      barberScript: "I want a pompadour — volume and height at the front, keep the top long enough to build the height.",
       products: ["Strong-hold pomade", "Blow-dryer with a comb for volume"],
       tags: ["1B","1C","2A"],
+      length: "medium",
       searchQuery: "pompadour hairstyle men",
     },
     {
       name: "Faux Hawk",
-      emoji: "✦",
-      desc: "Shorter sides with height through the centre. Less extreme than a mohawk — wearable and edgy at the same time.",
-      barberScript: "I want a faux hawk — fade the sides to a 2, keep length in the centre and style it up and slightly forward. No mohawk — just height through the middle.",
+      desc: "Shorter sides with height through the centre. Wearable and edgy at the same time.",
+      barberScript: "I want a faux hawk — keep length in the centre and style it up slightly forward. No mohawk — just height through the middle.",
       products: ["Strong matte clay for hold", "Light hair spray to lock height"],
       tags: ["1B","1C","2A","2B"],
+      length: "medium",
       searchQuery: "faux hawk hairstyle men",
     },
     {
-      name: "Disconnected Undercut",
-      emoji: "✦",
-      desc: "Hard contrast between very short shaved sides and long textured top with no blended fade between them.",
-      barberScript: "I want a disconnected undercut — skin fade on the sides with a hard line, no blending into the top. Keep the top long and textured.",
-      products: ["Sea salt spray for top texture", "No product on the sides"],
-      tags: ["1B","1C","2A","2B"],
-      searchQuery: "disconnected undercut hairstyle men",
+      name: "Medium Length with Layers",
+      desc: "Hits between the ear and shoulder. Layers add movement and prevent bulkiness.",
+      barberScript: "I want medium-length hair with layers for movement. Keep the length around the jaw, point-cut the ends.",
+      products: ["Light cream for definition", "Argan oil for ends"],
+      tags: ["2A","2B","2C","3A"],
+      length: "long",
+      searchQuery: "medium length layered hair men",
+    },
+    {
+      name: "Flow",
+      desc: "Longer hair swept back naturally. Effortless, relaxed, and timeless.",
+      barberScript: "I want a flow — keep the length, just clean up the shape and take out any bulk. Let it fall naturally.",
+      products: ["Light leave-in cream", "Argan oil on ends"],
+      tags: ["1B","1C","2A","2B","2C"],
+      length: "long",
+      searchQuery: "flow hairstyle men long hair",
     },
   ],
 
   Round: [
     {
       name: "High Fade + Textured Top",
-      emoji: "✦",
-      desc: "Tight fade high on the sides with messy, upward texture on top. Adds height and creates the illusion of a longer face.",
-      barberScript: "I want a high fade — start the fade high up the sides, skin at the bottom, and keep the top long enough to push up with texture. I have a round face so I need the height.",
+      desc: "Tight close sides with messy upward texture on top. Adds height and creates the illusion of a longer face.",
+      barberScript: "I want a high fade — start the fade high up, close at the bottom, keep the top long enough to push up with texture. Round face so I need the height.",
       products: ["Matte clay pushed upward", "Light spray to lock the height"],
       tags: ["1A","1B","1C","2A"],
+      length: "short",
       searchQuery: "high fade textured top haircut men round face",
     },
     {
-      name: "Pompadour",
-      emoji: "✦",
-      desc: "Big upward volume at the front with tight sides. The added height counteracts the width of a round face perfectly.",
-      barberScript: "I want a pompadour — high sides faded to a 1, keep plenty of length on top so I can blow it up and back for volume. Round face so I need the height.",
-      products: ["Strong-hold pomade", "Blow-dryer comb for volume build"],
-      tags: ["1B","1C","2A"],
-      searchQuery: "pompadour haircut men round face",
-    },
-    {
       name: "Angular Fringe",
-      emoji: "✦",
-      desc: "A fringe cut at an angle rather than straight across. Breaks the softness of a round face with diagonal lines.",
-      barberScript: "I want an angular fringe — cut it on an angle so it goes longer on one side. Fade the sides. The angle should break the roundness of my face.",
+      desc: "A fringe cut at an angle. Breaks the softness of a round face with diagonal lines.",
+      barberScript: "I want an angular fringe — cut it on an angle so it goes longer on one side. The angle should break the roundness of my face.",
       products: ["Light pomade to direct the fringe angle", "Sea salt spray"],
       tags: ["1A","1B","1C","2A","2B"],
+      length: "short",
       searchQuery: "angular fringe haircut men",
     },
     {
-      name: "Faux Hawk",
-      emoji: "✦",
-      desc: "Central ridge of height from front to back. Pulls the eye vertically up the face — exactly what a round face needs.",
-      barberScript: "I want a faux hawk — high fade on the sides, keep height in the centre strip, styled upward. I have a round face so vertical height is the goal.",
-      products: ["Strong clay for hold", "Hair spray for all-day height"],
-      tags: ["1B","1C","2A","2B"],
-      searchQuery: "faux hawk haircut men",
-    },
-    {
-      name: "Disconnected Undercut",
-      emoji: "✦",
-      desc: "The contrast of very short sides against a long textured top creates vertical lines that slim the face.",
-      barberScript: "I want a disconnected undercut — hard line, no blending, skin on the sides. Long textured top I can style upward.",
-      products: ["Sea salt spray", "Medium-hold matte clay"],
-      tags: ["1B","1C","2A","2B"],
-      searchQuery: "disconnected undercut men round face",
-    },
-    {
-      name: "Quiff with High Fade",
-      emoji: "✦",
-      desc: "The quiff's upward sweep at the front combined with a high fade makes a round face appear noticeably longer.",
-      barberScript: "I want a quiff with a high fade — fade starts high, skin at the bottom, top long enough to blow forward and up for a quiff shape.",
-      products: ["Pomade or clay blown forward and upward", "Light hairspray"],
-      tags: ["1A","1B","1C","2A"],
-      searchQuery: "quiff high fade haircut men",
-    },
-    {
-      name: "Ivy League Cut",
-      emoji: "✦",
-      desc: "Clean, preppy short cut with a side part and slight taper. The structured shape adds definition to a soft face.",
-      barberScript: "I want an Ivy League cut — classic side part, taper the sides, keep the top short but long enough to part and comb neatly.",
-      products: ["Light pomade", "Fine comb for clean part"],
-      tags: ["1A","1B","1C"],
-      searchQuery: "Ivy League haircut men",
-    },
-    {
       name: "Messy Crop with Fringe",
-      emoji: "✦",
-      desc: "Short crop with choppy texture sitting forward. Works well when styled to fall slightly off-centre.",
-      barberScript: "I want a messy crop — textured on top, fringe sitting forward, fade the sides. Cut it choppy at the ends not blunt.",
+      desc: "Short crop with choppy texture sitting forward. Works well styled slightly off-centre.",
+      barberScript: "I want a messy crop — textured on top, fringe sitting forward. Cut it choppy at the ends not blunt.",
       products: ["Matte clay scrunched through damp hair", "Sea salt spray"],
       tags: ["1A","1B","1C","2A","2B"],
+      length: "short",
       searchQuery: "messy crop fringe haircut men",
     },
     {
-      name: "Short Textured Fringe",
-      emoji: "✦",
-      desc: "Close-cut top with a short textured fringe falling forward. Structured without adding width.",
-      barberScript: "Short on top with a textured fringe forward — not too long, just enough to sit above my eyebrows with texture. Fade the sides to a 2.",
-      products: ["Matte clay", "Blow-dryer forward for the fringe"],
-      tags: ["1A","1B","2A"],
-      searchQuery: "short textured fringe haircut men",
+      name: "Ivy League Cut",
+      desc: "Clean, preppy short cut with a side part and slight taper. Adds definition to a soft face.",
+      barberScript: "I want an Ivy League cut — classic side part, taper the sides, keep the top short but long enough to part neatly.",
+      products: ["Light pomade", "Fine comb for clean part"],
+      tags: ["1A","1B","1C"],
+      length: "short",
+      searchQuery: "Ivy League haircut men",
+    },
+    {
+      name: "Pompadour",
+      desc: "Big upward volume at the front with tight sides. The added height counteracts the width of a round face perfectly.",
+      barberScript: "I want a pompadour — keep plenty of length on top so I can blow it up and back for volume. Round face so I need the height.",
+      products: ["Strong-hold pomade", "Blow-dryer comb for volume build"],
+      tags: ["1B","1C","2A"],
+      length: "medium",
+      searchQuery: "pompadour haircut men round face",
+    },
+    {
+      name: "Faux Hawk",
+      desc: "Central ridge of height from front to back. Pulls the eye vertically — exactly what a round face needs.",
+      barberScript: "I want a faux hawk — keep height in the centre strip, styled upward. Round face so vertical height is the goal.",
+      products: ["Strong clay for hold", "Hair spray for all-day height"],
+      tags: ["1B","1C","2A","2B"],
+      length: "medium",
+      searchQuery: "faux hawk haircut men",
     },
     {
       name: "Side Swept Undercut",
-      emoji: "✦",
-      desc: "Long top swept strongly to one side over a faded undercut. The diagonal sweep adds length and breaks up softness.",
-      barberScript: "I want a side swept undercut — longer top swept hard to one side, skin fade or very close on the other side. I have a round face so I need that diagonal movement.",
+      desc: "Long top swept strongly to one side. The diagonal sweep adds length and breaks up softness.",
+      barberScript: "I want a side swept undercut — longer top swept hard to one side, close on the other. Round face so I need that diagonal movement.",
       products: ["Medium pomade", "Blow-dry in the sweep direction first"],
       tags: ["1B","1C","2A","2B"],
+      length: "medium",
       searchQuery: "side swept undercut hairstyle men",
+    },
+    {
+      name: "Quiff with Height",
+      desc: "The quiff's upward sweep combined with height makes a round face appear noticeably longer.",
+      barberScript: "I want a quiff — top long enough to blow forward and up for a quiff shape. Round face so I need the height.",
+      products: ["Pomade or clay blown forward and upward", "Light hairspray"],
+      tags: ["1A","1B","1C","2A"],
+      length: "medium",
+      searchQuery: "quiff high fade haircut men",
+    },
+    {
+      name: "Bro Flow",
+      desc: "Longer hair that falls naturally past the ears. When unstyled or lightly tousled, works well with a round face.",
+      barberScript: "I want a bro flow — keep the length, just clean up the ends. Let it fall naturally with some movement.",
+      products: ["Light leave-in cream", "Sea salt spray for texture"],
+      tags: ["1B","1C","2A","2B","2C"],
+      length: "long",
+      searchQuery: "bro flow long hair men",
+    },
+    {
+      name: "Wavy Volume Mid-Length",
+      desc: "Medium length waves with volume directed upward and away from the sides. Slims the face naturally.",
+      barberScript: "I want medium length — work with the wave, keep volume more upward than outward. Round face so no width at the sides.",
+      products: ["Light curl cream", "Diffuse for volume"],
+      tags: ["2A","2B","2C","3A"],
+      length: "long",
+      searchQuery: "wavy medium length hair men round face",
     },
   ],
 
   Square: [
     {
       name: "Textured Crop",
-      emoji: "✦",
-      desc: "Short textured top with choppy ends. The movement and softness counterbalances a sharp angular jaw.",
-      barberScript: "I want a textured crop — point-cut the ends for movement, nothing blunt. Fade the sides softly, not a harsh high fade. I have a square jaw so keep everything soft.",
+      desc: "Short textured top with choppy ends. Movement and softness counterbalances a sharp jaw.",
+      barberScript: "I want a textured crop — point-cut the ends for movement, nothing blunt. Keep everything soft. Square jaw so avoid anything harsh.",
       products: ["Matte clay", "Sea salt spray for texture"],
       tags: ["1A","1B","1C","2A","2B"],
+      length: "short",
       searchQuery: "textured crop haircut men square face",
     },
     {
+      name: "French Crop with Texture",
+      desc: "Short structured top with a textured fringe sitting forward. Controlled without being rigid.",
+      barberScript: "I want a French crop — textured top, fringe just above the brow. Soft taper on the sides. Choppy ends not blunt.",
+      products: ["Matte clay", "Blow forward for fringe shape"],
+      tags: ["1A","1B","1C","2A"],
+      length: "short",
+      searchQuery: "French crop textured men",
+    },
+    {
+      name: "Short Taper",
+      desc: "Neat, close-cut sides that taper gradually. Keeps the jaw from looking even wider.",
+      barberScript: "I want a short taper — gradual fade, not a harsh high skin fade. Keep the top medium length with some texture. Square face.",
+      products: ["Light matte clay", "Comb for top direction"],
+      tags: ["1A","1B","1C"],
+      length: "short",
+      searchQuery: "short taper haircut men",
+    },
+    {
       name: "Side-Swept Quiff",
-      emoji: "✦",
       desc: "Volume swept diagonally. The angled movement softens the straight edges of a square face.",
-      barberScript: "I want a side-swept quiff — volume at the front swept diagonally, not straight up. Taper the sides softly. Square face so I need diagonal movement not vertical.",
+      barberScript: "I want a side-swept quiff — volume swept diagonally, not straight up. Square face so I need diagonal movement not vertical.",
       products: ["Medium pomade swept in direction", "Blow-dry the sweep shape first"],
       tags: ["1B","1C","2A"],
+      length: "medium",
       searchQuery: "side swept quiff haircut men",
     },
     {
       name: "Messy Fringe",
-      emoji: "✦",
-      desc: "Dishevelled, undone fringe falling forward. The chaos of it contrasts with a rigid square structure perfectly.",
-      barberScript: "I want a messy fringe — choppy, textured, falling forward and slightly to one side. Don't cut it too neat. Soft taper on the sides, nothing too clean.",
+      desc: "Dishevelled fringe falling forward. The contrast perfectly softens a rigid square structure.",
+      barberScript: "I want a messy fringe — choppy, textured, falling forward and slightly to one side. Soft taper on the sides.",
       products: ["Sea salt spray", "Small amount of matte clay scrunched in"],
       tags: ["1A","1B","1C","2A","2B"],
+      length: "medium",
       searchQuery: "messy fringe haircut men",
     },
     {
       name: "Curtain Fringe",
-      emoji: "✦",
       desc: "Parted centre fringe softly falling either side. The softness and centre part reduce the appearance of a wide jaw.",
-      barberScript: "I want curtains — centre part, fringe falling on both sides softly. Soft taper on the sides, nothing faded too high. I have a square jaw so I need the softness.",
+      barberScript: "I want curtains — centre part, fringe falling on both sides softly. Soft taper on the sides. Square jaw so I need the softness.",
       products: ["Light hold cream", "Round brush to create the curtain shape"],
       tags: ["1B","1C","2A","2B","2C"],
+      length: "medium",
       searchQuery: "curtain fringe men square jaw",
     },
     {
-      name: "Medium Length with Layers",
-      emoji: "✦",
-      desc: "Longer hair with layered movement. The flow softens jaw angularity naturally.",
-      barberScript: "I want medium length with layers — jaw length at most, point-cut the ends for movement and texture. No blunt cut. I need the movement to soften my jaw.",
-      products: ["Light cream for definition", "Argan oil on ends for softness"],
-      tags: ["2A","2B","2C","3A"],
-      searchQuery: "medium length layered hair men square jaw",
-    },
-    {
-      name: "Loose Waves Styled",
-      emoji: "✦",
-      desc: "Natural or enhanced waves left loose. The organic curves directly counterbalance sharp square angles.",
-      barberScript: "I have wavy hair — I want to keep it medium length and let the wave work. Just take out bulk and point-cut the ends. No straightening, work with the wave.",
-      products: ["Light curl cream on damp hair", "Diffuse or air-dry only"],
-      tags: ["2A","2B","2C"],
-      searchQuery: "loose waves medium length men",
-    },
-    {
-      name: "Short Taper",
-      emoji: "✦",
-      desc: "Neat, close-cut sides that taper gradually — not a harsh fade. Keeps the jaw from looking even wider.",
-      barberScript: "I want a short taper — gradual fade, not a harsh high skin fade. Keep the top medium length with some texture. Square face so avoid anything that makes my jaw look wider.",
-      products: ["Light matte clay", "Comb for top direction"],
-      tags: ["1A","1B","1C"],
-      searchQuery: "short taper haircut men",
-    },
-    {
       name: "Slicked-Back Texture",
-      emoji: "✦",
-      desc: "Top swept loosely back but with visible texture throughout — not too slick. Softer than a full slick back.",
-      barberScript: "I want a textured slick-back — not too polished, some texture showing through. Soft fade on the sides. I have a square face so not too tight or sharp on the sides.",
+      desc: "Top swept loosely back with visible texture — not too slick. Softer than a full slick back.",
+      barberScript: "I want a textured slick-back — not too polished, some texture showing through. Square face so not too tight on the sides.",
       products: ["Medium-hold pomade with matte finish", "Run through with fingers, not a comb"],
       tags: ["1B","1C","2A"],
+      length: "medium",
       searchQuery: "textured slick back hair men",
     },
     {
-      name: "French Crop with Texture",
-      emoji: "✦",
-      desc: "Short structured top with a textured fringe sitting forward. Controlled without being rigid.",
-      barberScript: "I want a French crop — textured top, fringe just above the brow. Soft fade on the sides. Keep the ends choppy not blunt.",
-      products: ["Matte clay", "Blow forward for fringe shape"],
-      tags: ["1A","1B","1C","2A"],
-      searchQuery: "French crop textured men",
+      name: "Medium Length with Layers",
+      desc: "Longer hair with layered movement. The flow softens jaw angularity naturally.",
+      barberScript: "I want medium length with layers — jaw length at most, point-cut the ends. I need the movement to soften my jaw.",
+      products: ["Light cream for definition", "Argan oil on ends for softness"],
+      tags: ["2A","2B","2C","3A"],
+      length: "long",
+      searchQuery: "medium length layered hair men square jaw",
     },
     {
-      name: "Ivy League with Soft Taper",
-      emoji: "✦",
-      desc: "Clean side-parted short cut. The softness and structure balance the jaw without fighting it.",
-      barberScript: "Ivy League — classic side part, soft taper on the sides, not a strong fade. Neat and clean but not harsh anywhere.",
-      products: ["Light pomade", "Comb for the part"],
-      tags: ["1A","1B","1C"],
-      searchQuery: "Ivy League haircut men soft taper",
+      name: "Wolf Cut",
+      desc: "Shaggy layered cut with volume at the crown and longer lengths at the back. Softens square angles naturally.",
+      barberScript: "I want a wolf cut — lots of layers, shaggy texture, volume at the crown. Square face so I want the movement to work against my jaw.",
+      products: ["Light curl cream or sea salt spray", "Diffuse or air-dry for natural texture"],
+      tags: ["1C","2A","2B","2C","3A"],
+      length: "long",
+      searchQuery: "wolf cut men",
+    },
+    {
+      name: "Loose Waves Styled",
+      desc: "Natural or enhanced waves left loose. The organic curves directly counterbalance sharp square angles.",
+      barberScript: "I have wavy hair — I want to keep it medium length and let the wave work. Just take out bulk and point-cut the ends.",
+      products: ["Light curl cream on damp hair", "Diffuse or air-dry only"],
+      tags: ["2A","2B","2C"],
+      length: "long",
+      searchQuery: "loose waves medium length men",
     },
   ],
 
   Heart: [
     {
       name: "Side Part",
-      emoji: "✦",
       desc: "Classic parted look with volume that can be directed lower and wider. Adds visual width to the jaw area.",
-      barberScript: "I want a classic side part — keep some length and width at the sides near my jawline. I have a heart-shaped face so I need to add width at the bottom not the top.",
+      barberScript: "I want a classic side part — keep some length and width at the sides near my jawline. Heart face so I need width at the bottom not the top.",
       products: ["Light-medium pomade", "Comb to direct width downward"],
       tags: ["1A","1B","1C","2A"],
+      length: "short",
       searchQuery: "side part haircut men heart face",
     },
     {
-      name: "Long Fringe",
-      emoji: "✦",
-      desc: "Fringe that falls to or below the brow line. Reduces forehead prominence and draws the eye down.",
-      barberScript: "I want a long fringe — long enough to cover most of my forehead. Keep volume lower not higher. I have a heart-shaped face so the forehead is wide and I need it covered.",
-      products: ["Light hold cream", "Blow-dryer to direct fringe down"],
-      tags: ["1A","1B","1C","2A","2B"],
-      searchQuery: "long fringe haircut men heart face",
-    },
-    {
-      name: "Wavy Medium Length",
-      emoji: "✦",
-      desc: "Medium length hair with natural wave. Volume at the sides adds width near the jaw to balance a narrow chin.",
-      barberScript: "I want to keep my hair medium length and enhance the wave. Add volume at the sides especially near jaw level. Heart-shaped face so I need width at the bottom.",
-      products: ["Light curl cream on damp hair", "Diffuse at sides for volume"],
-      tags: ["2A","2B","2C"],
-      searchQuery: "wavy medium length hair men",
-    },
-    {
-      name: "Curtain Fringe",
-      emoji: "✦",
-      desc: "Centre-parted fringe that falls and covers the upper forehead on both sides. Perfect for reducing a wide forehead.",
-      barberScript: "I want curtains — centre part, fringe falling on both sides enough to reduce how wide my forehead looks. Keep some volume at the sides near the jaw.",
-      products: ["Light cream", "Round brush blow-dry for the curtain shape"],
-      tags: ["1B","1C","2A","2B","2C"],
-      searchQuery: "curtain fringe men heart face",
-    },
-    {
-      name: "Layered Shag",
-      emoji: "✦",
-      desc: "Longer, layered cut with volume and movement at the ends. Builds visual width at the jaw level.",
-      barberScript: "I want a shag cut — layered, longer, with the volume and fullness happening more at the ends near my jaw. Point-cut the layers, not blunt.",
-      products: ["Light curl cream", "Diffuse for volume at the ends"],
-      tags: ["2A","2B","2C","3A"],
-      searchQuery: "shag haircut men layers",
-    },
-    {
       name: "Textured Crop with Low Fade",
-      emoji: "✦",
       desc: "Short textured top with a low fade that leaves fullness on the sides. Keeps width near the jaw.",
-      barberScript: "I want a textured crop with a low fade — don't take the fade too high. I need to keep fullness at the sides around jaw level. Heart-shaped face.",
+      barberScript: "I want a textured crop with a low fade — don't take the fade too high. Keep fullness at the sides around jaw level. Heart face.",
       products: ["Matte clay", "Sea salt spray"],
       tags: ["1A","1B","1C","2A"],
+      length: "short",
       searchQuery: "textured crop low fade men",
     },
     {
-      name: "Fringed Undercut",
-      emoji: "✦",
-      desc: "Undercut with a long fringe falling forward. The fringe covers the forehead while the undercut keeps it structured.",
-      barberScript: "I want an undercut but with a fringe that falls forward and covers my forehead. Keep length at the top, fade the sides, fringe comes forward not back.",
-      products: ["Light pomade", "Blow-dryer directed forward"],
-      tags: ["1B","1C","2A","2B"],
-      searchQuery: "undercut with fringe forward men",
+      name: "Long Fringe",
+      desc: "Fringe that falls to or below the brow line. Reduces forehead prominence and draws the eye down.",
+      barberScript: "I want a long fringe — long enough to cover most of my forehead. Heart face so the forehead is wide and I need it covered.",
+      products: ["Light hold cream", "Blow-dryer to direct fringe down"],
+      tags: ["1A","1B","1C","2A","2B"],
+      length: "short",
+      searchQuery: "long fringe haircut men heart face",
+    },
+    {
+      name: "Curtain Fringe",
+      desc: "Centre-parted fringe that covers the upper forehead on both sides. Perfect for reducing a wide forehead.",
+      barberScript: "I want curtains — centre part, fringe falling on both sides enough to reduce how wide my forehead looks. Keep some volume at the sides near the jaw.",
+      products: ["Light cream", "Round brush blow-dry for the curtain shape"],
+      tags: ["1B","1C","2A","2B","2C"],
+      length: "medium",
+      searchQuery: "curtain fringe men heart face",
     },
     {
       name: "Soft Quiff",
-      emoji: "✦",
-      desc: "Low-volume quiff with soft movement rather than extreme height. Keeps the look balanced without lifting the top.",
-      barberScript: "I want a soft quiff — not too much height, just forward movement at the front. Soft fade on the sides. Don't go too short at the sides, I need some width at jaw level.",
+      desc: "Low-volume quiff with soft movement. Keeps the look balanced without lifting the top too high.",
+      barberScript: "I want a soft quiff — not too much height, just forward movement at the front. Don't go too short at the sides, I need width at jaw level.",
       products: ["Light-medium pomade", "Blow-dryer lightly forward"],
       tags: ["1A","1B","1C","2A"],
+      length: "medium",
       searchQuery: "soft quiff low volume haircut men",
     },
     {
-      name: "Medium Curly Natural",
-      emoji: "✦",
-      desc: "Natural curls at medium length with volume happening at the sides and bottom. Builds jaw-level width automatically.",
-      barberScript: "I want to keep my curls at medium length. Shape it so there's more volume and width at the sides near my jaw. I have a heart face so I need width lower not higher.",
-      products: ["Curl cream LOC method", "Diffuse for even volume"],
-      tags: ["3A","3B","3C"],
-      searchQuery: "natural curly hair medium length men heart face",
+      name: "Fringed Undercut",
+      desc: "Undercut with a long fringe falling forward. Covers the forehead while keeping it structured.",
+      barberScript: "I want an undercut but with a fringe that falls forward and covers my forehead. Fringe comes forward not back.",
+      products: ["Light pomade", "Blow-dryer directed forward"],
+      tags: ["1B","1C","2A","2B"],
+      length: "medium",
+      searchQuery: "undercut with fringe forward men",
     },
     {
-      name: "Side Sweep Low",
-      emoji: "✦",
-      desc: "Hair swept to one side but staying low and wide rather than up. Adds horizontal visual weight near the jaw.",
-      barberScript: "I want a side sweep — but swept low and wide, not upward. Soft taper on the sides. Heart face so I need the width happening near my jaw not at my forehead.",
-      products: ["Medium hold pomade", "Comb through sideways"],
-      tags: ["1A","1B","1C","2A"],
-      searchQuery: "side sweep low haircut men",
+      name: "Wavy Medium Length",
+      desc: "Medium length hair with natural wave. Volume at the sides adds width near the jaw to balance a narrow chin.",
+      barberScript: "I want to keep my hair medium length and enhance the wave. Add volume at the sides especially near jaw level. Heart face so I need width at the bottom.",
+      products: ["Light curl cream on damp hair", "Diffuse at sides for volume"],
+      tags: ["2A","2B","2C"],
+      length: "long",
+      searchQuery: "wavy medium length hair men",
+    },
+    {
+      name: "Layered Shag",
+      desc: "Longer, layered cut with volume and movement at the ends. Builds visual width at the jaw level.",
+      barberScript: "I want a shag cut — layered, longer, with the volume and fullness happening more at the ends near my jaw. Point-cut the layers.",
+      products: ["Light curl cream", "Diffuse for volume at the ends"],
+      tags: ["2A","2B","2C","3A"],
+      length: "long",
+      searchQuery: "shag haircut men layers",
+    },
+    {
+      name: "Surf Hair",
+      desc: "Longer, tousled, beach-wave style. Volume at the ends balances a narrow chin naturally.",
+      barberScript: "I want surf hair — longer, tousled, with the ends fuller. Heart face so I want volume near my jaw not at the crown.",
+      products: ["Sea salt spray", "Light leave-in cream"],
+      tags: ["1C","2A","2B","2C"],
+      length: "long",
+      searchQuery: "surf hair men beach waves",
+    },
+    {
+      name: "Medium Curly Natural",
+      desc: "Natural curls at medium length with volume at the sides. Builds jaw-level width automatically.",
+      barberScript: "I want to keep my curls at medium length. Shape it so there's more volume and width at the sides near my jaw. Heart face so I need width lower not higher.",
+      products: ["Curl cream LOC method", "Diffuse for even volume"],
+      tags: ["3A","3B","3C"],
+      length: "long",
+      searchQuery: "natural curly hair medium length men heart face",
     },
   ],
 
   Diamond: [
     {
       name: "Textured Crop with Fringe",
-      emoji: "✦",
       desc: "Short textured top with a fringe that adds width at the forehead to balance wide cheekbones.",
-      barberScript: "I want a textured crop with a fringe — the fringe should sit forward and add some width at my forehead. I have a diamond face so I need to balance the cheekbones by widening top and bottom.",
+      barberScript: "I want a textured crop with a fringe — the fringe should sit forward and add some width at my forehead. Diamond face so I need to balance the cheekbones.",
       products: ["Matte clay", "Sea salt spray for texture"],
       tags: ["1A","1B","1C","2A"],
+      length: "short",
       searchQuery: "textured crop fringe diamond face men",
     },
     {
-      name: "Curtains / Middle Part",
-      emoji: "✦",
-      desc: "Centre parted fringe falling either side. Adds forehead width and draws attention away from wide cheekbones.",
-      barberScript: "I want curtains — centre part with the fringe falling on both sides. I have a diamond face so I need the fringe to add visual width at my forehead.",
-      products: ["Light hold cream", "Round brush for the parted curtain"],
-      tags: ["1B","1C","2A","2B","2C"],
-      searchQuery: "curtains middle part men diamond face",
-    },
-    {
       name: "Classic Taper",
-      emoji: "✦",
-      desc: "Gradual taper on the sides with clean structured top. Keeps the focus on the overall head shape rather than the cheekbones.",
-      barberScript: "I want a classic taper — gradual, not a hard fade. Clean and structured on top. Diamond face so nothing too tight on the sides that highlights my cheekbones.",
+      desc: "Gradual taper on the sides with clean structured top. Keeps focus on the overall shape rather than the cheekbones.",
+      barberScript: "I want a classic taper — gradual, not a hard fade. Clean and structured on top. Diamond face so nothing too tight on the sides.",
       products: ["Light pomade", "Comb for clean direction"],
       tags: ["1A","1B","1C"],
+      length: "short",
       searchQuery: "classic taper haircut men",
     },
     {
+      name: "Fringe with Volume",
+      desc: "Fuller fringe with volume pushed forward. Adds width at the top of the face to reduce cheekbone dominance.",
+      barberScript: "I want a full fringe with volume at the front — pushed forward and slightly wide. Diamond face so I need width at the forehead level.",
+      products: ["Light cream blown forward", "Sea salt spray for texture in the fringe"],
+      tags: ["1A","1B","1C","2A","2B"],
+      length: "short",
+      searchQuery: "full fringe volume haircut men",
+    },
+    {
+      name: "Curtains / Middle Part",
+      desc: "Centre parted fringe falling either side. Adds forehead width and draws attention away from wide cheekbones.",
+      barberScript: "I want curtains — centre part with the fringe falling on both sides. Diamond face so I need the fringe to add visual width at my forehead.",
+      products: ["Light hold cream", "Round brush for the parted curtain"],
+      tags: ["1B","1C","2A","2B","2C"],
+      length: "medium",
+      searchQuery: "curtains middle part men diamond face",
+    },
+    {
       name: "Soft Quiff",
-      emoji: "✦",
       desc: "Gentle forward and upward volume at the front. Adds forehead width without drawing attention to the cheeks.",
-      barberScript: "I want a soft quiff — low volume, gentle height, nothing aggressive. Soft taper on the sides. Diamond face so I need to add width at the forehead not emphasise the cheeks.",
+      barberScript: "I want a soft quiff — low volume, gentle height, nothing aggressive. Diamond face so I need to add width at the forehead not emphasise the cheeks.",
       products: ["Light pomade", "Blow-dry forward and slightly up"],
       tags: ["1A","1B","1C","2A"],
+      length: "medium",
       searchQuery: "soft quiff men diamond face",
     },
     {
       name: "Side Part with Texture",
-      emoji: "✦",
-      desc: "Classic side part with textured movement through the top. The width of the part adds forehead balance.",
-      barberScript: "I want a textured side part — not too clean, some movement through the top. Soft fade on the sides. Diamond face so I need some visual width at the forehead.",
+      desc: "Classic side part with textured movement. The width of the part adds forehead balance.",
+      barberScript: "I want a textured side part — not too clean, some movement through the top. Diamond face so I need some visual width at the forehead.",
       products: ["Medium matte pomade", "Run through with fingers after combing"],
       tags: ["1A","1B","1C","2A"],
+      length: "medium",
       searchQuery: "side part texture haircut men",
     },
     {
-      name: "Fringe with Volume",
-      emoji: "✦",
-      desc: "Fuller fringe with volume pushed forward. Adds width at the top of the face to reduce the dominance of the cheekbones.",
-      barberScript: "I want a full fringe with volume at the front — pushed forward and slightly wide. Diamond face so I need width at the forehead level.",
-      products: ["Light cream blown forward", "Sea salt spray for texture in the fringe"],
-      tags: ["1A","1B","1C","2A","2B"],
-      searchQuery: "full fringe volume haircut men",
-    },
-    {
       name: "Wavy Mid-Length",
-      emoji: "✦",
       desc: "Medium length with natural wave. Softens the angular cheekbones and adds width above and below them.",
-      barberScript: "I want to keep my hair medium length — work with the wave, add volume at the forehead and near the chin. I have a diamond face so I need to balance the wide cheekbones.",
+      barberScript: "I want to keep my hair medium length — work with the wave, add volume at the forehead and near the chin. Diamond face so I need to balance the wide cheekbones.",
       products: ["Light curl cream", "Diffuse for volume"],
       tags: ["2A","2B","2C"],
+      length: "long",
       searchQuery: "wavy medium length men",
     },
     {
       name: "Layered Medium Cut",
-      emoji: "✦",
       desc: "Layered at multiple lengths so volume is distributed evenly rather than concentrated at the cheekbones.",
       barberScript: "I want a layered medium cut — layers at different lengths to spread the volume evenly. Point-cut the ends. Diamond face so don't let all the volume sit at the widest point.",
       products: ["Light cream", "Argan oil on ends"],
       tags: ["2A","2B","2C","3A"],
+      length: "long",
       searchQuery: "layered medium length men",
     },
     {
       name: "Natural Curls Mid-Length",
-      emoji: "✦",
       desc: "Curls at medium length that soften and balance the angular structure of a diamond face naturally.",
-      barberScript: "I want to keep my curls at medium length — shape it so the volume distributes evenly, not just at my cheekbones. Diamond face so I need balance not emphasis.",
+      barberScript: "I want to keep my curls at medium length — shape it so the volume distributes evenly, not just at my cheekbones.",
       products: ["Curl cream", "LOC method", "Diffuse evenly"],
       tags: ["3A","3B","3C"],
+      length: "long",
       searchQuery: "natural curls medium length men",
     },
     {
-      name: "Textured Ivy League",
-      emoji: "✦",
-      desc: "Short structured cut with a natural side part and added texture. Keeps the shape tidy without highlighting the widest part of the face.",
-      barberScript: "I want a textured Ivy League — natural side part, short but with texture through the top. Soft taper on the sides. Nothing too tight that shows my cheekbones.",
-      products: ["Matte light pomade", "Fingers for the texture"],
-      tags: ["1A","1B","1C"],
-      searchQuery: "textured Ivy League haircut men",
+      name: "Shaggy Textured",
+      desc: "Longer shaggy cut with lots of layers. Volume distributes across the whole head rather than at the cheekbones.",
+      barberScript: "I want a shaggy layered cut — lots of texture, volume spread evenly. Diamond face so I need balance not emphasis at the cheekbones.",
+      products: ["Sea salt spray", "Light curl cream for texture"],
+      tags: ["1C","2A","2B","2C","3A"],
+      length: "long",
+      searchQuery: "shaggy textured hair men",
     },
   ],
 };
+
+const LENGTH_ORDER = ["short", "medium", "long"];
+const LENGTH_LABELS = { short: "Short", medium: "Medium", long: "Long" };
 
 function getTodayDayNum(startDate) {
   if (!startDate) return null;
@@ -526,51 +528,38 @@ function ScoreButton({ value, selected, onClick }) {
   );
 }
 
-// ── STYLE CARD ────────────────────────────────────────────────────────────────
+// ── STYLE CARD ─────────────────────────────────────────────────────────────
 function StyleCard({ style, hairType }) {
   const [expanded, setExpanded] = useState(false);
-
   const suitsMine = style.tags.includes(hairType);
-
-  const googleURL = `https://www.google.com/search?q=${encodeURIComponent(style.searchQuery)}&tbm=isch`;
+  const googleURL    = `https://www.google.com/search?q=${encodeURIComponent(style.searchQuery)}&tbm=isch`;
   const pinterestURL = `https://www.pinterest.com/search/pins/?q=${encodeURIComponent(style.searchQuery)}`;
-  const youtubeURL = `https://www.youtube.com/results?search_query=${encodeURIComponent(style.searchQuery + " tutorial")}`;
+  const youtubeURL   = `https://www.youtube.com/results?search_query=${encodeURIComponent(style.searchQuery + " tutorial")}`;
 
   return (
     <div style={{
       background: CARD,
       border: `1.5px solid ${suitsMine ? GOLD + "55" : BORDER}`,
-      borderRadius: 12,
-      marginBottom: 12,
-      overflow: "hidden",
-      transition: "border-color 0.2s",
+      borderRadius: 12, marginBottom: 10, overflow: "hidden",
     }}>
-      {/* Card header */}
-      <div
-        onClick={() => setExpanded(!expanded)}
-        style={{
-          padding: "16px 18px",
-          cursor: "pointer",
-          display: "flex",
-          justifyContent: "space-between",
-          alignItems: "center",
-          gap: 12,
-        }}
-      >
+      <div onClick={() => setExpanded(!expanded)} style={{
+        padding: "14px 16px", cursor: "pointer",
+        display: "flex", justifyContent: "space-between", alignItems: "center", gap: 10,
+      }}>
         <div style={{ flex: 1 }}>
-          <div style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 4 }}>
-            <span style={{ fontSize: 15, fontWeight: 800, color: suitsMine ? GOLD : "#ccc" }}>
+          <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 3 }}>
+            <span style={{ fontSize: 14, fontWeight: 800, color: suitsMine ? GOLD : "#ccc" }}>
               {style.name}
             </span>
             {suitsMine && (
               <span style={{
-                fontSize: 9, fontWeight: 700, letterSpacing: 1,
+                fontSize: 8, fontWeight: 700, letterSpacing: 1,
                 background: GOLD + "22", color: GOLD,
-                padding: "2px 8px", borderRadius: 20,
+                padding: "2px 7px", borderRadius: 20,
               }}>SUITS YOU</span>
             )}
           </div>
-          <div style={{ fontSize: 12, color: "#555", lineHeight: 1.5 }}>{style.desc}</div>
+          <div style={{ fontSize: 11, color: "#555", lineHeight: 1.5 }}>{style.desc}</div>
         </div>
         <div style={{
           fontSize: 18, color: expanded ? GOLD : "#444",
@@ -580,95 +569,53 @@ function StyleCard({ style, hairType }) {
         }}>›</div>
       </div>
 
-      {/* Expanded content */}
       {expanded && (
         <div style={{ borderTop: `1px solid ${BORDER}` }}>
-
           {/* Barber script */}
-          <div style={{ padding: "16px 18px", borderBottom: `1px solid ${BORDER}` }}>
-            <div style={{ fontSize: 10, color: GOLD, fontWeight: 700, letterSpacing: 2, marginBottom: 10 }}>
-              BARBER SCRIPT
-            </div>
+          <div style={{ padding: "14px 16px", borderBottom: `1px solid ${BORDER}` }}>
+            <div style={{ fontSize: 10, color: GOLD, fontWeight: 700, letterSpacing: 2, marginBottom: 8 }}>BARBER SCRIPT</div>
             <div style={{
-              background: CARD2, borderRadius: 8,
-              padding: "14px 16px",
-              fontSize: 13, color: "#bbb",
-              lineHeight: 1.7, fontStyle: "italic",
+              background: CARD2, borderRadius: 8, padding: "12px 14px",
+              fontSize: 12, color: "#bbb", lineHeight: 1.7, fontStyle: "italic",
               borderLeft: `3px solid ${GOLD}`,
-            }}>
-              "{style.barberScript}"
-            </div>
+            }}>"{style.barberScript}"</div>
           </div>
 
           {/* Products */}
-          <div style={{ padding: "16px 18px", borderBottom: `1px solid ${BORDER}` }}>
-            <div style={{ fontSize: 10, color: "#555", fontWeight: 700, letterSpacing: 2, marginBottom: 10 }}>
-              PRODUCTS FOR THIS STYLE
-            </div>
-            <div style={{ display: "flex", flexDirection: "column", gap: 6 }}>
+          <div style={{ padding: "14px 16px", borderBottom: `1px solid ${BORDER}` }}>
+            <div style={{ fontSize: 10, color: "#555", fontWeight: 700, letterSpacing: 2, marginBottom: 8 }}>PRODUCTS</div>
+            <div style={{ display: "flex", flexDirection: "column", gap: 5 }}>
               {style.products.map((p, i) => (
-                <div key={i} style={{
-                  display: "flex", alignItems: "center", gap: 8,
-                  fontSize: 13, color: "#888",
-                }}>
-                  <div style={{
-                    width: 5, height: 5, borderRadius: "50%",
-                    background: GOLD, flexShrink: 0,
-                  }} />
+                <div key={i} style={{ display: "flex", alignItems: "center", gap: 7, fontSize: 12, color: "#888" }}>
+                  <div style={{ width: 5, height: 5, borderRadius: "50%", background: GOLD, flexShrink: 0 }} />
                   {p}
                 </div>
               ))}
             </div>
           </div>
 
-          {/* Photo search buttons */}
-          <div style={{ padding: "16px 18px" }}>
-            <div style={{ fontSize: 10, color: "#555", fontWeight: 700, letterSpacing: 2, marginBottom: 12 }}>
-              SEE REAL PHOTOS
-            </div>
+          {/* Search buttons */}
+          <div style={{ padding: "14px 16px" }}>
+            <div style={{ fontSize: 10, color: "#555", fontWeight: 700, letterSpacing: 2, marginBottom: 10 }}>SEE REAL PHOTOS</div>
             <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
-              <a
-                href={googleURL}
-                target="_blank"
-                rel="noopener noreferrer"
-                style={{
-                  display: "flex", alignItems: "center", justifyContent: "center",
-                  gap: 8, padding: "12px 16px", borderRadius: 8,
-                  background: "#1a1a2e", border: "1.5px solid #4285F4",
-                  color: "#4285F4", fontWeight: 700, fontSize: 13,
-                  textDecoration: "none", transition: "opacity 0.15s",
-                }}
-              >
-                🔍  Search Google Images
-              </a>
-              <a
-                href={pinterestURL}
-                target="_blank"
-                rel="noopener noreferrer"
-                style={{
-                  display: "flex", alignItems: "center", justifyContent: "center",
-                  gap: 8, padding: "12px 16px", borderRadius: 8,
-                  background: "#1a0808", border: "1.5px solid #E60023",
-                  color: "#E60023", fontWeight: 700, fontSize: 13,
-                  textDecoration: "none", transition: "opacity 0.15s",
-                }}
-              >
-                📌  Search Pinterest
-              </a>
-              <a
-                href={youtubeURL}
-                target="_blank"
-                rel="noopener noreferrer"
-                style={{
-                  display: "flex", alignItems: "center", justifyContent: "center",
-                  gap: 8, padding: "12px 16px", borderRadius: 8,
-                  background: "#1a0a0a", border: "1.5px solid #FF0000",
-                  color: "#FF0000", fontWeight: 700, fontSize: 13,
-                  textDecoration: "none", transition: "opacity 0.15s",
-                }}
-              >
-                ▶  Watch Tutorial on YouTube
-              </a>
+              <a href={googleURL} target="_blank" rel="noopener noreferrer" style={{
+                display: "flex", alignItems: "center", justifyContent: "center",
+                gap: 8, padding: "11px 14px", borderRadius: 8,
+                background: "#1a1a2e", border: "1.5px solid #4285F4",
+                color: "#4285F4", fontWeight: 700, fontSize: 12, textDecoration: "none",
+              }}>Search Google Images</a>
+              <a href={pinterestURL} target="_blank" rel="noopener noreferrer" style={{
+                display: "flex", alignItems: "center", justifyContent: "center",
+                gap: 8, padding: "11px 14px", borderRadius: 8,
+                background: "#1a0808", border: "1.5px solid #E60023",
+                color: "#E60023", fontWeight: 700, fontSize: 12, textDecoration: "none",
+              }}>Search Pinterest</a>
+              <a href={youtubeURL} target="_blank" rel="noopener noreferrer" style={{
+                display: "flex", alignItems: "center", justifyContent: "center",
+                gap: 8, padding: "11px 14px", borderRadius: 8,
+                background: "#1a0a0a", border: "1.5px solid #FF0000",
+                color: "#FF0000", fontWeight: 700, fontSize: 12, textDecoration: "none",
+              }}>Watch Tutorial on YouTube</a>
             </div>
           </div>
         </div>
@@ -689,10 +636,12 @@ export default function App() {
   const [productLog, setProductLog] = useState("");
   const [barberNotes, setBarberNotes] = useState("");
   const [activeTab, setActiveTab] = useState("tracker");
-  const [stylesFilter, setStylesFilter] = useState("mine"); // "mine" | "all"
+  const [stylesFilter, setStylesFilter] = useState("mine");
+  const [lengthFilter, setLengthFilter] = useState("all");
   const fileInputRef = useRef(null);
   const [uploadTargetDay, setUploadTargetDay] = useState(null);
 
+  // Twemoji re-parse after every render
   useEffect(() => {
     if (window.twemoji) {
       window.twemoji.parse(document.body, {
@@ -702,6 +651,7 @@ export default function App() {
     }
   });
 
+  // Load from localStorage on mount
   useEffect(() => {
     try {
       const saved = localStorage.getItem("pf_tracker_v2");
@@ -801,7 +751,7 @@ export default function App() {
   const goToPrev = () => { if (selectedDay > 1) setSelectedDay(selectedDay - 1); };
   const goToNext = () => { if (selectedDay < 30 && isDayAccessible(selectedDay + 1)) setSelectedDay(selectedDay + 1); };
 
-  // ── SETUP SCREEN ──────────────────────────────────────────────────────────
+  // ── SETUP SCREEN ─────────────────────────────────────────────────────────
   if (!setup) return (
     <div style={{ background: DARK, minHeight: "100vh", color: "#eee", fontFamily: "system-ui, sans-serif", paddingBottom: 40 }}>
       <div style={{ background: CARD, borderBottom: `1px solid ${BORDER}`, padding: "28px 24px 24px" }}>
@@ -971,19 +921,27 @@ export default function App() {
     );
   }
 
-  // ── MAIN GRID ─────────────────────────────────────────────────────────────
+  // ── MAIN GRID ──────────────────────────────────────────────────────────────
   const tabs = ["tracker","styles","photos","products","barber"];
   const tabLabels = { tracker: "Tracker", styles: "Styles", photos: "Photos", products: "Products", barber: "Barber" };
 
-  // Styles for this face shape
   const allStylesForFace = HAIRSTYLE_DB[faceShape] || [];
-  const filteredStyles = stylesFilter === "mine"
+  const baseFiltered = stylesFilter === "mine"
     ? allStylesForFace.filter(s => s.tags.includes(hairType))
     : allStylesForFace;
+  const filteredStyles = lengthFilter === "all"
+    ? baseFiltered
+    : baseFiltered.filter(s => s.length === lengthFilter);
+
+  // Group by length for display
+  const groupedByLength = LENGTH_ORDER.reduce((acc, len) => {
+    const items = filteredStyles.filter(s => s.length === len);
+    if (items.length > 0) acc[len] = items;
+    return acc;
+  }, {});
 
   return (
     <div style={{ background: DARK, minHeight: "100vh", color: "#eee", fontFamily: "system-ui, sans-serif" }}>
-
       {/* Header */}
       <div style={{ background: CARD, borderBottom: `1px solid ${BORDER}`, padding: "18px 18px 16px" }}>
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start" }}>
@@ -1027,10 +985,8 @@ export default function App() {
           <button key={t} onClick={() => setActiveTab(t)} style={{
             flex: "0 0 auto", padding: "13px 14px", border: "none",
             borderBottom: activeTab === t ? `2px solid ${GOLD}` : "2px solid transparent",
-            background: "none",
-            color: activeTab === t ? GOLD : "#555",
-            fontWeight: 700, fontSize: 11, cursor: "pointer", letterSpacing: 0.5,
-            whiteSpace: "nowrap",
+            background: "none", color: activeTab === t ? GOLD : "#555",
+            fontWeight: 700, fontSize: 11, cursor: "pointer", letterSpacing: 0.5, whiteSpace: "nowrap",
           }}>{tabLabels[t]}</button>
         ))}
       </div>
@@ -1091,54 +1047,83 @@ export default function App() {
       {/* ── STYLES TAB ── */}
       {activeTab === "styles" && (
         <div style={{ padding: 16 }}>
-          {/* Header info */}
-          <div style={{ background: CARD, border: `1px solid ${GOLD}33`, borderRadius: 12, padding: 18, marginBottom: 16 }}>
-            <div style={{ fontSize: 10, color: GOLD, fontWeight: 700, letterSpacing: 2, marginBottom: 8 }}>YOUR COMBINATION</div>
+          {/* Info card */}
+          <div style={{ background: CARD, border: `1px solid ${GOLD}33`, borderRadius: 12, padding: 16, marginBottom: 14 }}>
+            <div style={{ fontSize: 10, color: GOLD, fontWeight: 700, letterSpacing: 2, marginBottom: 6 }}>YOUR COMBINATION</div>
             <div style={{ fontSize: 15, fontWeight: 800, color: "#eee", marginBottom: 4 }}>
               {faceShape} Face  ·  Type {hairType} Hair
             </div>
             <div style={{ fontSize: 12, color: "#555", lineHeight: 1.6 }}>
-              Tap any style to see the exact barber script, what products to use, and search for real photos instantly.
+              Tap any style for the exact barber script, products, and real photo search.
             </div>
           </div>
 
-          {/* Filter toggle */}
-          <div style={{ display: "flex", gap: 8, marginBottom: 16 }}>
-            {[["mine","Best For Me"],["all","All " + faceShape + " Styles"]].map(([val, label]) => (
+          {/* Mine / All filter */}
+          <div style={{ display: "flex", gap: 8, marginBottom: 10 }}>
+            {[["mine","Best For Me"],["all","All " + faceShape]].map(([val, label]) => (
               <button key={val} onClick={() => setStylesFilter(val)} style={{
                 flex: 1, padding: "10px 8px", borderRadius: 8, border: "none",
                 background: stylesFilter === val ? GOLD : CARD2,
                 color: stylesFilter === val ? "#000" : "#555",
-                fontWeight: 700, fontSize: 12, cursor: "pointer",
-                transition: "all 0.15s",
+                fontWeight: 700, fontSize: 12, cursor: "pointer", transition: "all 0.15s",
+              }}>{label}</button>
+            ))}
+          </div>
+
+          {/* Length filter */}
+          <div style={{ display: "flex", gap: 6, marginBottom: 14 }}>
+            {[["all","All Lengths"],["short","Short"],["medium","Medium"],["long","Long"]].map(([val, label]) => (
+              <button key={val} onClick={() => setLengthFilter(val)} style={{
+                flex: 1, padding: "8px 4px", borderRadius: 8,
+                border: `1.5px solid ${lengthFilter === val ? GOLD : BORDER}`,
+                background: lengthFilter === val ? GOLD + "22" : "transparent",
+                color: lengthFilter === val ? GOLD : "#555",
+                fontWeight: 700, fontSize: 10, cursor: "pointer", transition: "all 0.15s",
               }}>{label}</button>
             ))}
           </div>
 
           {/* Count */}
-          <div style={{ fontSize: 11, color: "#444", marginBottom: 14, fontWeight: 600, letterSpacing: 1 }}>
+          <div style={{ fontSize: 10, color: "#444", marginBottom: 12, fontWeight: 600, letterSpacing: 1 }}>
             {filteredStyles.length} STYLES
             {stylesFilter === "mine" && ` MATCHED TO TYPE ${hairType}`}
+            {lengthFilter !== "all" && `  ·  ${LENGTH_LABELS[lengthFilter].toUpperCase()} ONLY`}
           </div>
 
-          {/* Style cards */}
           {filteredStyles.length === 0 ? (
             <div style={{ background: CARD, border: `1px solid ${BORDER}`, borderRadius: 12, padding: 24, textAlign: "center" }}>
               <div style={{ fontSize: 13, color: "#444" }}>
-                No styles perfectly matched your hair type for this face shape.
-                <br />Switch to "All Styles" to see everything.
+                No styles matched your current filters.
+                <br />Try switching to "All" or changing the length filter.
               </div>
             </div>
+          ) : lengthFilter !== "all" ? (
+            // Single length — no grouping headers needed
+            filteredStyles.map((style, i) => <StyleCard key={i} style={style} hairType={hairType} />)
           ) : (
-            filteredStyles.map((style, i) => (
-              <StyleCard key={i} style={style} hairType={hairType} />
+            // Grouped by length
+            Object.entries(groupedByLength).map(([len, styles]) => (
+              <div key={len} style={{ marginBottom: 6 }}>
+                {/* Length section header */}
+                <div style={{
+                  display: "flex", alignItems: "center", gap: 10, marginBottom: 10,
+                  paddingTop: 4,
+                }}>
+                  <div style={{ fontSize: 11, color: GOLD, fontWeight: 700, letterSpacing: 2 }}>
+                    {LENGTH_LABELS[len].toUpperCase()} HAIR
+                  </div>
+                  <div style={{ flex: 1, height: 1, background: BORDER }} />
+                  <div style={{ fontSize: 10, color: "#3a3a3a", fontWeight: 600 }}>{styles.length}</div>
+                </div>
+                {styles.map((style, i) => <StyleCard key={i} style={style} hairType={hairType} />)}
+              </div>
             ))
           )}
 
           {/* Footer tip */}
-          <div style={{ marginTop: 8, padding: "14px 16px", background: CARD, border: `1px solid ${BORDER}`, borderRadius: 10 }}>
-            <div style={{ fontSize: 12, color: "#444", lineHeight: 1.7 }}>
-              💡  Use the Google Images or Pinterest buttons to find reference photos. Save your favourite to your camera roll and show it at your barber visit.
+          <div style={{ marginTop: 8, padding: "12px 14px", background: CARD, border: `1px solid ${BORDER}`, borderRadius: 10 }}>
+            <div style={{ fontSize: 11, color: "#444", lineHeight: 1.7 }}>
+              Use Google Images or Pinterest to find reference photos. Save your favourite and show it at your barber visit.
             </div>
           </div>
         </div>
@@ -1224,7 +1209,12 @@ export default function App() {
           </div>
           <div style={{ background: CARD, border: `1px solid ${BORDER}`, borderRadius: 10, padding: 18, marginBottom: 16 }}>
             <div style={{ fontSize: 10, color: "#444", fontWeight: 700, letterSpacing: 2, marginBottom: 16 }}>NEVER SAY — SAY THIS INSTEAD</div>
-            {[["Just clean it up","Keep the shape, tighten sides, split ends only"],["Make it look good","Show the reference photo. Their version of good isn't yours."],["Take off a little","Exactly half a centimetre from top — nothing from sides"],["Same as usual","Only if the last cut was perfect — otherwise describe it"]].map(([never, instead]) => (
+            {[
+              ["Just clean it up","Keep the shape, tighten sides, split ends only"],
+              ["Make it look good","Show the reference photo. Their version of good isn't yours."],
+              ["Take off a little","Exactly half a centimetre from top — nothing from sides"],
+              ["Same as usual","Only if the last cut was perfect — otherwise describe it"],
+            ].map(([never, instead]) => (
               <div key={never} style={{ display: "flex", gap: 12, marginBottom: 14, fontSize: 13, paddingBottom: 12, borderBottom: `1px solid ${BORDER}` }}>
                 <div style={{ color: "#c0392b", minWidth: "42%", textDecoration: "line-through", opacity: 0.8 }}>{never}</div>
                 <div style={{ color: "#888" }}>{instead}</div>

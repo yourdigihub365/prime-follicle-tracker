@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <link rel="icon" href="%PUBLIC_URL%/favicon.ico" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, minimum-scale=1, user-scalable=no" />
     <meta name="theme-color" content="#0D0D0D" />
     <meta name="description" content="Prime Follicle — 30-Day Elite Hair Routine Tracker. Track your hair type routine, daily habits, and 30-day transformation." />
     <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -11,14 +11,12 @@
     <meta name="apple-mobile-web-app-title" content="Prime Follicle" />
     <link rel="apple-touch-icon" href="%PUBLIC_URL%/logo192.png" />
     <link rel="manifest" href="%PUBLIC_URL%/manifest.json" />
-
     <title>Prime Follicle — 30-Day Tracker</title>
 
     <!-- Twemoji — consistent iPhone-style emojis on all devices -->
     <script src="https://cdn.jsdelivr.net/npm/@twemoji/api@latest/dist/twemoji.min.js" crossorigin="anonymous"></script>
 
     <style>
-      /* Make all Twemoji images render like inline text */
       img.emoji {
         height: 1.4em;
         width: 1.4em;
@@ -27,7 +25,6 @@
         pointer-events: none;
       }
 
-      /* Base page styles */
       * {
         box-sizing: border-box;
         -webkit-tap-highlight-color: transparent;
@@ -37,33 +34,36 @@
         margin: 0;
         padding: 0;
         background: #0D0D0D;
-        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
-          Oxygen, Ubuntu, sans-serif;
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, sans-serif;
         -webkit-font-smoothing: antialiased;
         -moz-osx-font-smoothing: grayscale;
         overflow-x: hidden;
+        overscroll-behavior: none;
       }
 
-      /* Prevent iOS text size adjustment */
       html {
         -webkit-text-size-adjust: 100%;
+        touch-action: manipulation;
       }
 
-      /* Smooth scrolling */
       html, body {
         scroll-behavior: smooth;
       }
 
-      /* Remove default button styles */
       button {
         -webkit-appearance: none;
         appearance: none;
         font-family: inherit;
+        touch-action: manipulation;
       }
 
-      /* Remove default textarea styles */
       textarea {
         font-family: inherit;
+      }
+
+      button, label {
+        -webkit-user-select: none;
+        user-select: none;
       }
     </style>
   </head>
