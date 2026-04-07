@@ -1274,11 +1274,65 @@ export default function App() {
               <div style={{ fontSize: 13, color: "#555" }}><span style={{ fontSize: 18, marginRight: 8 }}>🔐</span>Day {selectedDay} unlocks when you reach it.</div>
             </div>
           )}
-          <div style={{ background: CARD, border: `1px solid ${BORDER}`, borderRadius: 10, padding: 20, marginBottom: 14 }}>
-            <div style={{ fontSize: 10, color: GOLD, fontWeight: 700, letterSpacing: 2, marginBottom: 8 }}>TODAY'S TASK</div>
-            <div style={{ fontSize: 17, fontWeight: 700 }}>{task}</div>
-            <div style={{ fontSize: 12, color: "#555", marginTop: 6 }}>Type {hairType}  ·  {faceShape} face</div>
-          </div>
+          /*
+{(() => {
+  const detail = getTaskDetail(selectedDay);
+  return (
+    <div style={{ background: CARD, border: `1px solid ${BORDER}`, borderRadius: 10, marginBottom: 14, overflow: "hidden" }}>
+      {/* Header strip */}
+      <div style={{ background: GOLD + "18", borderBottom: `1px solid ${GOLD}33`, padding: "12px 20px", display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+        <div style={{ fontSize: 10, color: GOLD, fontWeight: 700, letterSpacing: 2 }}>TODAY'S TASK</div>
+        <div style={{ fontSize: 10, color: "#444", fontWeight: 600 }}>Type {hairType}  ·  Day {selectedDay}</div>
+      </div>
+ 
+      <div style={{ padding: 20 }}>
+        {/* Task name */}
+        <div style={{ fontSize: 18, fontWeight: 800, color: GOLD, marginBottom: 4 }}>
+          {detail ? detail.title : task}
+        </div>
+ 
+        {detail && (
+          <>
+            {/* What is this day */}
+            <div style={{ fontSize: 13, color: "#888", marginBottom: 16, lineHeight: 1.6 }}>
+              {detail.what}
+            </div>
+ 
+            {/* How to do it */}
+            <div style={{ fontSize: 10, color: "#555", fontWeight: 700, letterSpacing: 2, marginBottom: 10 }}>HOW TO DO IT</div>
+            <div style={{ display: "flex", flexDirection: "column", gap: 8, marginBottom: 16 }}>
+              {detail.how.map((step, i) => (
+                <div key={i} style={{ display: "flex", gap: 12, alignItems: "flex-start" }}>
+                  <div style={{
+                    width: 22, height: 22, borderRadius: "50%", flexShrink: 0,
+                    background: GOLD + "22", border: `1px solid ${GOLD}55`,
+                    display: "flex", alignItems: "center", justifyContent: "center",
+                    fontSize: 10, fontWeight: 800, color: GOLD, marginTop: 1,
+                  }}>{i + 1}</div>
+                  <div style={{ fontSize: 13, color: "#bbb", lineHeight: 1.6, paddingTop: 2 }}>{step}</div>
+                </div>
+              ))}
+            </div>
+ 
+            {/* Avoid */}
+            <div style={{
+              background: "#1a0808", border: "1px solid #3a1010",
+              borderRadius: 8, padding: "10px 14px",
+              display: "flex", gap: 10, alignItems: "flex-start",
+            }}>
+              <div style={{ fontSize: 14, flexShrink: 0, marginTop: 1 }}>⚠️</div>
+              <div>
+                <div style={{ fontSize: 9, color: "#c0392b", fontWeight: 700, letterSpacing: 2, marginBottom: 4 }}>AVOID TODAY</div>
+                <div style={{ fontSize: 12, color: "#888", lineHeight: 1.6 }}>{detail.avoid}</div>
+              </div>
+            </div>
+          </>
+        )}
+      </div>
+    </div>
+  );
+})()}
+*/
           <div style={{ background: CARD, border: `1px solid ${BORDER}`, borderRadius: 10, padding: 20, marginBottom: 14 }}>
             <div style={{ fontSize: 10, color: "#666", fontWeight: 700, letterSpacing: 2, marginBottom: 14 }}>COMPLETION</div>
             <button onClick={() => accessible && !locked && handleMarkComplete(selectedDay)} disabled={!accessible || locked} style={{
