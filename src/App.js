@@ -20,6 +20,412 @@ const WEEKLY_TASKS = {
   "3B": ["Co-Wash & LOC Method","LOC Refresh","Co-Wash & Deep Treat","Water Scrunch","Co-Wash & LOC","Clarify if Due","Rest & Assess"],
   "3C": ["Co-Wash & LOC Heavy","Night Protection","Co-Wash & Deep Mask","Water Scrunch","Co-Wash & LOC Full","Scalp Care","Rest & Breakage Check"],
 };
+const TASK_DETAILS = {
+  "1A": [
+    {
+      title: "Shampoo & Style",
+      what: "Wash day. 1A oils fast so this is essential.",
+      how: ["Use a lightweight volumising shampoo — not a moisturising one. It will weigh your hair flat.", "Apply a pea-sized amount of ultra-light water-based pomade to damp hair only. Never dry.", "Blow-dry upward from the roots using a comb or fingers to build lift against gravity.", "Lock with 20 seconds on the lowest heat. Walk away — do not touch it."],
+      avoid: "Heavy pomades, waxes, or any oil-based product. They flatten 1A within the hour.",
+    },
+    {
+      title: "Dry Shampoo Refresh",
+      what: "No wash today. Extend the style using dry shampoo.",
+      how: ["Apply dry shampoo directly to your roots. Massage in with fingertips for 60 seconds.", "Mist lightly with water to reactivate any remaining product.", "Reshape with your fingers only. No fresh wet product on top.", "Air-dry. Done in under 5 minutes."],
+      avoid: "Washing again. 1A does not benefit from daily washing — it causes the scalp to over-produce oil.",
+    },
+    {
+      title: "Clarify & Condition",
+      what: "1A builds oil and product residue fast. Clarify today to reset completely.",
+      how: ["Use a clarifying shampoo today — not your regular shampoo. It strips all buildup.", "Apply a lightweight leave-in conditioner to your ends only. Never the roots.", "Roots need zero conditioning. Product near roots accelerates oiliness.", "Style as normal after drying."],
+      avoid: "Applying conditioner near the scalp or roots. This is the number one mistake for 1A.",
+    },
+    {
+      title: "Water Refresh",
+      what: "Lightest possible refresh. No washing, no new product unless absolutely necessary.",
+      how: ["Mist your hair lightly with plain water.", "Reshape with your fingers in the direction of your style.", "Only add a tiny amount of volumising mousse at the root if the style is completely gone.", "Air-dry."],
+      avoid: "Over-refreshing. 1A can actually look better on Day 3 with less interference, not more.",
+    },
+    {
+      title: "Shampoo & Style",
+      what: "Repeat your Monday wash routine. Consistency is the system.",
+      how: ["Lightweight volumising shampoo.", "Pea-sized product maximum — emulsify between palms before applying.", "Apply to damp hair, not dry or soaking wet.", "Blow-dry upward and lock with low heat for 20 seconds."],
+      avoid: "Using more product than yesterday. Less is always more for 1A.",
+    },
+    {
+      title: "Clarify & Deep Treat",
+      what: "Weekly reset. Clarify the scalp and deep condition the ends.",
+      how: ["Clarifying shampoo wash — removes all product and oil buildup from the week.", "After rinsing, apply a lightweight deep conditioner to ends only for 10 minutes.", "Rinse with cold water to seal the cuticle.", "Scalp gets nothing today — let it breathe and regulate."],
+      avoid: "Conditioning the scalp or roots. Keeping the root zone clean is everything for 1A.",
+    },
+    {
+      title: "Rest Day",
+      what: "No product. Let your scalp breathe and self-regulate.",
+      how: ["Apply nothing today.", "Observe how your scalp behaves without intervention.", "Note in your tracker which days felt oiliest — that tells you your true wash frequency.", "If you must go out, plain water mist and fingers is the maximum."],
+      avoid: "Adding product out of habit. Rest days are data collection days for your system.",
+    },
+  ],
+ 
+  "1B": [
+    {
+      title: "Shampoo & Style",
+      what: "Main wash day. 1B responds well to standard products applied correctly.",
+      how: ["Wash with a medium-strength shampoo.", "Apply matte clay or a light pomade. Emulsify fully between palms until warm.", "Work product through damp hair from roots to ends evenly.", "Blow-dry on low for 30 seconds in the direction of your style to lock it."],
+      avoid: "Heavy wax or oil-based products at the roots.",
+    },
+    {
+      title: "Water Refresh",
+      what: "No wash. Reactivate yesterday's product with water alone.",
+      how: ["Mist until lightly damp — not soaking.", "Reshape with your fingers.", "Only add a tiny amount of product if the style has fully collapsed.", "Air-dry or 20 seconds low heat."],
+      avoid: "Washing every day. Stretching washes trains your scalp to produce less oil over time.",
+    },
+    {
+      title: "Shampoo & Condition",
+      what: "Mid-week wash with conditioning on ends.",
+      how: ["Wash with your regular shampoo.", "Apply a lightweight conditioner to your ends only — never from roots.", "Leave for 2 minutes, rinse with cool water.", "Style as Day 1."],
+      avoid: "Conditioning at the roots. For 1B this accelerates midday oiliness.",
+    },
+    {
+      title: "Light Refresh",
+      what: "Minimal. Water and fingers only unless genuinely needed.",
+      how: ["Water mist and finger reshape.", "Add product only if the style is completely undefined.", "This should take under 2 minutes."],
+      avoid: "Applying product on top of existing product. Buildup is 1B's main enemy.",
+    },
+    {
+      title: "Shampoo or Refresh",
+      what: "Assess your scalp. Wash if oily, refresh if clean.",
+      how: ["Check your scalp — if it feels greasy or hair is visibly flat, wash.", "If still clean, refresh with water and fingers only.", "Stick to pea-sized product regardless."],
+      avoid: "Washing out of routine rather than actual need.",
+    },
+    {
+      title: "Clarify",
+      what: "Every two weeks: clarifying shampoo to remove all buildup.",
+      how: ["Clarifying shampoo only today if it is your bi-weekly day.", "Otherwise standard shampoo.", "Light conditioner on ends only after washing.", "No heavy styling today — let hair reset."],
+      avoid: "Over-clarifying. Once every two weeks is enough for 1B.",
+    },
+    {
+      title: "Rest Day",
+      what: "No product. Observe how many days before oiliness peaked.",
+      how: ["Apply nothing.", "Note when the oil arrived this week — Day 2, Day 3, etc.", "This data refines your wash schedule for next week."],
+      avoid: "Ignoring the observation. The tracker only works if you log what you notice.",
+    },
+  ],
+ 
+  "1C": [
+    {
+      title: "Shampoo & Style",
+      what: "Main wash day. 1C needs technique to control the volume.",
+      how: ["Wash with medium shampoo.", "Apply a medium-weight styling cream to damp hair roots to ends.", "Blow-dry with a paddle brush in the direction of your style — this sets the shape.", "Apply 2–3 drops of argan oil to your ends only after blow-drying. Never roots."],
+      avoid: "Blunt-cut styles and heavy pomades. 1C puffs horizontally with blunt cuts — always request point-cutting from your barber.",
+    },
+    {
+      title: "Water Reshape",
+      what: "No wash. Mist lightly and reshape by hand.",
+      how: ["Mist lightly with water.", "Reshape with your hands in the direction of your style.", "Apply a tiny amount of cream to the ends only if they feel dry.", "Air-dry fully."],
+      avoid: "Too much product. 1C is thick and holds shape. Excess product creates stiffness.",
+    },
+    {
+      title: "Shampoo & Style",
+      what: "Mid-week wash. Same as Monday.",
+      how: ["Wash. Repeat the Day 1 routine exactly.", "If you are seeing the mushroom effect — hair puffing outward — tell your barber at the next visit. Point-cutting is the fix, not more product."],
+      avoid: "Fighting the volume with extra product. The solution is always at the barber.",
+    },
+    {
+      title: "Dry Refresh",
+      what: "Minimal. Water mist and finger reshape only.",
+      how: ["Water mist only.", "Finger reshape gently.", "No product today — give the hair a product-free day."],
+      avoid: "Applying more cream on top of what is already in the hair.",
+    },
+    {
+      title: "Shampoo if Needed",
+      what: "Wash if the scalp needs it. Skip if still clean.",
+      how: ["Check the scalp. If buildup is visible, wash.", "Keep your cream amount controlled — start smaller than you think.", "1C absorbs product fast. Add only if needed."],
+      avoid: "Over-loading. Less product always looks better on 1C.",
+    },
+    {
+      title: "Deep Conditioning",
+      what: "Non-negotiable weekly treatment. Moisture prevents frizz and mushroom effect.",
+      how: ["Apply a hydrating mask or deep conditioner from mid-shaft to ends.", "Leave on for 20–30 minutes.", "Rinse with cold water to seal the cuticle flat.", "This reduces frizz and humidity expansion significantly over time."],
+      avoid: "Skipping this step. 1C without regular deep conditioning becomes harder to manage each week.",
+    },
+    {
+      title: "Rest & Assess",
+      what: "No product. Note where bulk returned this week.",
+      how: ["Apply nothing today.", "Observe where the hair expanded or lost shape.", "Note it in your tracker — this goes directly into your next barber brief.", "The same expansion spot every week tells you exactly where to ask for more point-cutting."],
+      avoid: "Ignoring the pattern. The tracker exists to catch exactly this.",
+    },
+  ],
+ 
+  "2A": [
+    {
+      title: "Sulphate-Free Wash & Define",
+      what: "Main wash day. The wave must be protected from the moment you start.",
+      how: ["Wash with sulphate-free shampoo only. Sulphates destroy the 2A wave pattern over time.", "Apply light sea salt spray or wave mousse to soaking wet hair immediately after washing.", "Scrunch your hair gently upward with your hands to encourage the wave.", "Air-dry completely — no blow-dryer without a diffuser. Heat straightens 2A progressively."],
+      avoid: "Brushing at any point. One brush stroke eliminates the wave entirely.",
+    },
+    {
+      title: "Scrunch Refresh",
+      what: "No wash. Reactivate the wave with water and gentle scrunching.",
+      how: ["Mist with water until lightly damp.", "Scrunch once lightly upward from underneath.", "Set it down and do not touch it until fully dry.", "Add a tiny amount of mousse only if the wave has completely disappeared."],
+      avoid: "Touching the hair while it dries. Even one touch breaks the wave and creates frizz.",
+    },
+    {
+      title: "Wash & Deep Treat",
+      what: "Wash with a moisture treatment to strengthen the wave pattern.",
+      how: ["Sulphate-free wash.", "Apply a moisture mask from mid-shaft to ends for 20 minutes.", "Rinse with cool water.", "Apply sea salt spray or mousse immediately to wet hair and scrunch. Air-dry."],
+      avoid: "Hot water rinses. Hot water opens the cuticle and allows moisture to escape faster.",
+    },
+    {
+      title: "Water Scrunch",
+      what: "Lightest possible refresh. Water and scrunching only.",
+      how: ["Mist with water.", "Scrunch lightly once.", "No heat on non-wash days.", "Air-dry."],
+      avoid: "Heat tools. 2A wave is fragile and heat accumulates damage progressively.",
+    },
+    {
+      title: "Wash & Define",
+      what: "Second wash of the week. Same sulphate-free routine.",
+      how: ["Sulphate-free wash.", "Apply sea salt spray immediately to damp hair.", "Scrunch and air-dry fully.", "Observe whether the wave pattern is getting stronger week on week."],
+      avoid: "Skipping the sea salt spray. The wave needs definition product applied wet every wash day.",
+    },
+    {
+      title: "Moisture Treatment",
+      what: "Weekly moisture day to protect the wave long-term.",
+      how: ["Apply a moisture mask or deep conditioner to damp hair.", "Leave on for 20 minutes.", "Rinse cool.", "Mist and scrunch to style. Never brush — even on weekends."],
+      avoid: "Brushing. The no-brush rule applies seven days a week for 2A.",
+    },
+    {
+      title: "Rest Day",
+      what: "No product. Observe whether the wave is strengthening week on week.",
+      how: ["Apply nothing today.", "Compare to last Sunday — is the wave stronger, more defined, or lasting longer?", "Note it in your tracker.", "Fingers only if absolutely necessary."],
+      avoid: "Product or heat. Rest days show you what your natural wave is actually doing.",
+    },
+  ],
+ 
+  "2B": [
+    {
+      title: "Sulphate-Free Wash & Curl Cream",
+      what: "Main wash day. The single most important rule: do not touch it while it dries.",
+      how: ["Wash with sulphate-free shampoo. Go straight from wet to product without towel-drying.", "Apply light curl cream to soaking wet hair. Work through evenly.", "Scrunch once upward, set it down, and do not touch it again.", "Diffuse on lowest setting or air-dry completely. Touching it wet breaks the wave permanently for that day."],
+      avoid: "Touching hair during drying. This is the most common cause of 2B frizz.",
+    },
+    {
+      title: "Argan Refresh",
+      what: "No wash. Mist to reactivate and add argan oil to ends after drying.",
+      how: ["Mist with water lightly.", "Scrunch once to reactivate the wave.", "Once the hair is fully dry, apply 2–3 drops of argan oil to the ends only.", "Argan oil reduces second-day frizz without weighing the wave down."],
+      avoid: "Applying argan oil while the hair is still wet. It goes on after completely dry.",
+    },
+    {
+      title: "Wash or Assess",
+      what: "Wash if oily. Skip if clean.",
+      how: ["Check the scalp. If oily, wash and repeat the Day 1 routine exactly.", "If clean, do a simple water scrunch refresh.", "No deviation from the Day 1 routine on wash days."],
+      avoid: "Over-washing. 2B can go 2–3 days between sulphate-free washes without stripping.",
+    },
+    {
+      title: "Water Scrunch",
+      what: "Water only. Hands off while it dries.",
+      how: ["Mist with water.", "Scrunch once from underneath.", "Put it down. Do not touch it. Leave it alone until fully dry."],
+      avoid: "Any heat today. Non-wash days are recovery days for the wave structure.",
+    },
+    {
+      title: "Wash & Style",
+      what: "End-of-week wash. Maintain the look going into the weekend.",
+      how: ["Sulphate-free wash.", "Curl cream on wet hair, scrunch once, leave alone.", "Diffuse or air-dry.", "Last wash of the week — make the technique count."],
+      avoid: "Rushing the dry. Diffusing on high or touching mid-dry creates the frizz you spent the week avoiding.",
+    },
+    {
+      title: "Deep Conditioning",
+      what: "Non-negotiable weekly moisture treatment.",
+      how: ["Apply a moisture mask from mid-shaft to ends.", "Leave for 20–30 minutes.", "Rinse with cool water.", "This keeps the 2B wave defined and frizz-free week after week."],
+      avoid: "Skipping this. 2B wave without weekly deep conditioning becomes progressively harder to define.",
+    },
+    {
+      title: "Rest Day",
+      what: "No product. Note which days the wave was most defined this week.",
+      how: ["Apply nothing.", "Which day had the clearest wave? Day 1 or Day 2?", "This tells you whether your product routine is working.", "Log it in your tracker."],
+      avoid: "Any product or heat.",
+    },
+  ],
+ 
+  "2C": [
+    {
+      title: "Sulphate-Free Wash & Cream Define",
+      what: "Most important wash day. Work with the wave — never against it.",
+      how: ["Sulphate-free wash only. Remove sulphate shampoos from your routine permanently.", "Apply moisture-rich cream to soaking wet hair. Define the wave section by section, scrunching upward.", "Diffuse on low or air-dry completely.", "Embrace the volume — do not try to flatten it. 2C volume is an asset."],
+      avoid: "Any sulphate shampoo. Check every bottle — sodium lauryl sulphate destroys 2C definition.",
+    },
+    {
+      title: "Scrunch Refresh",
+      what: "No wash. Mist and light scrunch only.",
+      how: ["Mist with water.", "Scrunch lightly from underneath.", "Air-dry.", "No product on dry hair — it creates frizz, not definition."],
+      avoid: "Product on dry hair. 2C product must always go on wet or damp hair.",
+    },
+    {
+      title: "Wash & Cream",
+      what: "Mid-week wash. Same routine as Day 1.",
+      how: ["Sulphate-free wash.", "Same cream application as Day 1.", "Are sulphate products creeping back in anywhere? Check and remove them."],
+      avoid: "Any compromise on sulphate-free. Even one sulphate wash sets definition back significantly.",
+    },
+    {
+      title: "Leave-In Refresh",
+      what: "Water and fingers only. Leave-in only if ends are dry.",
+      how: ["Water mist.", "Finger refresh gently.", "Apply a tiny drop of leave-in to ends only if they feel brittle."],
+      avoid: "Heavy product on the refresh. 2C is thick and product accumulates fast.",
+    },
+    {
+      title: "Wash & Define",
+      what: "End-of-week wash. Define and embrace the volume.",
+      how: ["Sulphate-free wash.", "Moisture-rich cream section by section, scrunching upward.", "Diffuse or air-dry.", "Embrace the volume."],
+      avoid: "Fighting the natural direction of the wave. 2C only works with it, never against.",
+    },
+    {
+      title: "Deep Treatment",
+      what: "30 minutes minimum. Non-negotiable for 2C.",
+      how: ["Apply a moisture mask from scalp to ends.", "Leave for minimum 30 minutes — longer if possible.", "Rinse cool.", "2C without this weekly treatment loses definition faster than any other wavy type."],
+      avoid: "Rushing this. 30 minutes is the minimum. 45 is better.",
+    },
+    {
+      title: "Rest & Note",
+      what: "No product. Note how the wave responded to sulphate-free care.",
+      how: ["Apply nothing.", "Compare this week's wave definition to Week 1.", "Improvement should be visible within 2–3 weeks of sulphate-free washing.", "Note what you observe in your tracker."],
+      avoid: "Any product or heat.",
+    },
+  ],
+ 
+  "3A": [
+    {
+      title: "Sulphate-Free Wash & Define",
+      what: "Main wash day. Moisture and definition are the two priorities.",
+      how: ["Wash with sulphate-free shampoo. 3A loses moisture fast — sulphates make this worse.", "Apply curl-defining cream to soaking wet hair section by section.", "Scrunch each section upward to encourage the spiral to form.", "Diffuse on the lowest setting or air-dry. Do not touch while drying."],
+      avoid: "Brushing. Use a wide-tooth comb on wet, conditioned hair only.",
+    },
+    {
+      title: "Curl Cream Refresh",
+      what: "Reactivate Day 1 curls with water and a small amount of curl cream.",
+      how: ["Mist until damp.", "Apply small amount of curl cream to sections that lost definition.", "Scrunch gently upward.", "Air-dry or diffuse on lowest setting."],
+      avoid: "Applying cream to dry hair — it creates white cast and frizz. Always mist first.",
+    },
+    {
+      title: "Wash or Co-Wash",
+      what: "Mid-week wash. Also the most important deep conditioning day.",
+      how: ["Wash or co-wash (conditioner-only wash) to cleanse without stripping.", "Deep condition: moisture mask mid-shaft to ends for 20–30 minutes.", "This is the most important step of your week for 3A. Do not skip it.", "Rinse cool, define and diffuse as normal."],
+      avoid: "Skipping the deep condition. 3A frizz is almost always caused by insufficient moisture.",
+    },
+    {
+      title: "Satin Pillow Night",
+      what: "Water mist refresh and a reminder about your satin pillowcase tonight.",
+      how: ["Water mist and gentle scrunch to refresh.", "Use your satin pillowcase tonight without exception.", "Satin reduces overnight friction that creates morning frizz.", "This single habit makes Days 5 and 6 significantly easier."],
+      avoid: "Cotton pillowcases. Cotton creates friction that destroys curl definition overnight.",
+    },
+    {
+      title: "Wash & Define",
+      what: "End of week wash. Enter the weekend with defined curls.",
+      how: ["Sulphate-free wash.", "Curl cream section by section on wet hair.", "Diffuse or air-dry.", "Enter Saturday with hair that needs minimal intervention."],
+      avoid: "Rushing. End-of-week technique is just as important as Monday.",
+    },
+    {
+      title: "End Moisture",
+      what: "Extra moisture to the ends if dry. Satin pillow tonight.",
+      how: ["Apply extra curl cream to the ends if they feel dry or brittle.", "Light scrunch.", "Satin pillowcase tonight.", "No heat."],
+      avoid: "Over-applying product to the roots. Moisture goes on ends and mid-lengths, not the scalp.",
+    },
+    {
+      title: "Rest & Assess",
+      what: "No product. Assess definition progress this week.",
+      how: ["Apply nothing.", "Is definition improving? Are frizzy days becoming less frequent?", "Note it in your tracker.", "This weekly assessment tells you whether the routine is working."],
+      avoid: "Product or heat.",
+    },
+  ],
+ 
+  "3B": [
+    {
+      title: "Co-Wash & LOC Method",
+      what: "Most important day of the week. The LOC method is the foundation of 3B health.",
+      how: ["Co-wash to cleanse without stripping moisture.", "Apply LOC in exact order: Leave-in conditioner → Oil (jojoba or argan) → Cream.", "Each layer locks in the previous one. Never skip steps or reverse the order.", "Scrunch upward after each layer. Diffuse on the lowest setting."],
+      avoid: "Brushing dry hair — ever. Any brush on dry 3B creates irreversible frizz until the next wash.",
+    },
+    {
+      title: "LOC Refresh",
+      what: "Reactivate yesterday's definition with water and minimal product.",
+      how: ["Mist heavily with water to reactivate the curl.", "Scrunch to reactivate.", "Apply a small drop of leave-in if curls are very dry.", "Wide-tooth comb only on wet hair if detangling is needed — never dry."],
+      avoid: "Any comb or brush on dry hair. Detangling 3B must happen on wet, conditioned hair only.",
+    },
+    {
+      title: "Co-Wash & Deep Treat",
+      what: "Most important treatment day. Deep condition without exception.",
+      how: ["Co-wash.", "Apply deep conditioning moisture mask root to ends.", "Leave for 20–30 minutes. Use a shower cap to trap heat and increase absorption.", "Rinse cool. Reapply LOC method. Diffuse."],
+      avoid: "Skipping this day. 3B without weekly deep conditioning becomes progressively brittle.",
+    },
+    {
+      title: "Water Scrunch",
+      what: "Lightest refresh. Water and scrunch. Satin pillow tonight.",
+      how: ["Water and scrunch refresh only.", "Satin pillowcase tonight without exception.", "The satin pillow halves your daily reactivation time by preserving definition overnight."],
+      avoid: "Cotton pillowcases. Non-negotiable for 3B — friction destroys curl structure every night without satin.",
+    },
+    {
+      title: "Co-Wash & LOC",
+      what: "Second full LOC day. Enter the weekend with maximum moisture.",
+      how: ["Co-wash or light wash.", "Full LOC: leave-in → oil → cream.", "Scrunch and diffuse on lowest setting.", "Weekend curls should be your best of the week."],
+      avoid: "Rushing the LOC steps. Each layer needs time to absorb before the next is applied.",
+    },
+    {
+      title: "Clarify if Due",
+      what: "Every two weeks: clarifying shampoo to remove LOC buildup.",
+      how: ["If bi-weekly clarify day: use a gentle clarifying shampoo.", "Follow immediately with deep conditioning for 20 minutes.", "Buildup from the LOC method must be cleared every 2 weeks.", "If not your clarify week, simply co-wash as normal."],
+      avoid: "Over-clarifying. More than once every two weeks strips 3B of critical moisture.",
+    },
+    {
+      title: "Rest & Assess",
+      what: "No product. Note whether LOC is producing results.",
+      how: ["Apply nothing.", "Compare this week's curl definition to last week.", "Are curls lasting longer between washes? Is frizz reducing?", "The LOC method takes 2–3 weeks to show full results."],
+      avoid: "Product or manipulation.",
+    },
+  ],
+ 
+  "3C": [
+    {
+      title: "Co-Wash & LOC Heavy",
+      what: "3C has the highest moisture needs of all types. The LOC method must be heavy.",
+      how: ["Co-wash or sulphate-free shampoo.", "Apply a heavy leave-in conditioner immediately to wet hair.", "Seal with castor oil or shea butter on the ends to lock moisture in.", "Apply thick curl cream as the final LOC layer. Diffuse on lowest or air-dry completely."],
+      avoid: "Lightweight products. They sit on the surface without absorbing. 3C needs rich, thick, sealing products.",
+    },
+    {
+      title: "Night Protection",
+      what: "Refresh and protect. The most important 3C habit is night-time protection.",
+      how: ["Mist lightly and scrunch gently to reactivate.", "Apply small amount of curl cream to any sections that dried out.", "Use your satin cap or pineapple method before sleep every single night.", "Without this, 3C curls are flat by morning and take significantly longer to restore."],
+      avoid: "Sleeping without protection. This is the most important habit for 3C and the one most people skip.",
+    },
+    {
+      title: "Co-Wash & Deep Mask",
+      what: "Most important day of the week. 30–45 minute deep conditioning.",
+      how: ["Co-wash.", "Apply a heavy deep conditioning mask.", "Leave for 30–45 minutes with a shower cap to maximise absorption.", "Rinse cool. Reapply full LOC method. Diffuse on lowest or air-dry."],
+      avoid: "Lightweight conditioners or masks. 3C requires rich, thick formulas — thin products do not penetrate the curl structure.",
+    },
+    {
+      title: "Water Scrunch",
+      what: "Water only. Gentle scrunch. Night protection without exception.",
+      how: ["Mist with water.", "Gentle scrunch.", "No heat.", "Satin cap or pineapple tonight."],
+      avoid: "Any heat today. 3C heat damage accumulates faster than any other type.",
+    },
+    {
+      title: "Co-Wash & LOC Full",
+      what: "Second full LOC day. Maximum moisture before the weekend.",
+      how: ["Co-wash.", "Full LOC method with heavy products.", "Going into the weekend with maximum moisture locked in.", "Satin cap tonight."],
+      avoid: "Skimping on LOC layers. 3C moisture evaporates fast — each layer is essential.",
+    },
+    {
+      title: "Scalp Care",
+      what: "Apply castor oil to the scalp. 3-minute massage.",
+      how: ["Apply castor oil directly to your scalp.", "Massage with your fingertips for 3 minutes — not your nails.", "This increases blood circulation to the follicles and supports healthy growth.", "Clinically supported for 3C scalp health and growth rate improvement."],
+      avoid: "Skipping this step. Follicle health determines growth — scalp care is as important as hair care.",
+    },
+    {
+      title: "Rest & Breakage Check",
+      what: "No product. Assess breakage levels from this week.",
+      how: ["Apply nothing today.", "Check your pillow and shower drain for shed hairs.", "50–100 hairs per day is normal and healthy.", "More than 100 per day consistently warrants a dermatologist consultation."],
+      avoid: "Ignoring unusual shedding. Early action is most effective for 3C breakage.",
+    },
+  ],
+};
 
 const PHOTO_DAYS = [1, 7, 14, 30];
 
@@ -683,6 +1089,13 @@ export default function App() {
   const getDayTask = (dayNum) => {
     if (!hairType) return "—";
     return (WEEKLY_TASKS[hairType] || [])[(dayNum - 1) % 7] || "—";
+  };
+
+  const getTaskDetail = (dayNum) => {
+    if (!hairType) return null;
+    const details = TASK_DETAILS[hairType];
+    if (!details) return null;
+    return details[(dayNum - 1) % 7] || null;
   };
 
   const todayDayNum = getTodayDayNum(startDate);
