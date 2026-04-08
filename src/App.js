@@ -1215,6 +1215,7 @@ export default function App() {
   if (view === "detail" && selectedDay) {
     const d = days[selectedDay];
     const task = getDayTask(selectedDay);
+    const detail = getTaskDetail(selectedDay);
     const week = Math.ceil(selectedDay / 7);
     const isToday = selectedDay === todayDayNum;
     const isPhotoDay = PHOTO_DAYS.includes(selectedDay);
@@ -1274,6 +1275,11 @@ export default function App() {
               <div style={{ fontSize: 13, color: "#555" }}><span style={{ fontSize: 18, marginRight: 8 }}>🔐</span>Day {selectedDay} unlocks when you reach it.</div>
             </div>
           )}
+          <div style={{ background: CARD, border: `1px solid ${BORDER}`, borderRadius: 10, padding: 20, marginBottom: 14, opacity: accessible ? 1 : 0.35 }}>
+            <div style={{ fontSize: 10, color: "#666", fontWeight: 700, letterSpacing: 2, marginBottom: 10 }}>TODAY'S TASK</div>
+            <div style={{ fontSize: 18, fontWeight: 800, color: GOLD, marginBottom: detail ? 12 : 0 }}>{task}</div>
+            {detail && <div style={{ fontSize: 13, color: "#888", lineHeight: 1.6 }}>{detail.what}</div>}
+          </div>
           <div style={{ background: CARD, border: `1px solid ${BORDER}`, borderRadius: 10, padding: 20, marginBottom: 14 }}>
             <div style={{ fontSize: 10, color: "#666", fontWeight: 700, letterSpacing: 2, marginBottom: 14 }}>COMPLETION</div>
             <button onClick={() => accessible && !locked && handleMarkComplete(selectedDay)} disabled={!accessible || locked} style={{
