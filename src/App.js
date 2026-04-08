@@ -1277,8 +1277,46 @@ export default function App() {
           )}
           <div style={{ background: CARD, border: `1px solid ${BORDER}`, borderRadius: 10, padding: 20, marginBottom: 14, opacity: accessible ? 1 : 0.35 }}>
             <div style={{ fontSize: 10, color: "#666", fontWeight: 700, letterSpacing: 2, marginBottom: 10 }}>TODAY'S TASK</div>
-            <div style={{ fontSize: 18, fontWeight: 800, color: GOLD, marginBottom: detail ? 12 : 0 }}>{task}</div>
-            {detail && <div style={{ fontSize: 13, color: "#888", lineHeight: 1.6 }}>{detail.what}</div>}
+            <div style={{ fontSize: 18, fontWeight: 800, color: GOLD, marginBottom: detail ? 14 : 0 }}>{task}</div>
+
+            {detail && (
+              <>
+                {/* What */}
+                <div style={{ fontSize: 13, color: "#aaa", lineHeight: 1.65, marginBottom: 18 }}>{detail.what}</div>
+
+                {/* How to do it */}
+                <div style={{ marginBottom: 18 }}>
+                  <div style={{ fontSize: 9, color: GOLD, fontWeight: 700, letterSpacing: 2, marginBottom: 12 }}>HOW TO DO IT</div>
+                  <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
+                    {detail.how.map((step, i) => (
+                      <div key={i} style={{ display: "flex", gap: 12, alignItems: "flex-start" }}>
+                        <div style={{
+                          minWidth: 22, height: 22, borderRadius: "50%",
+                          background: GOLD + "22", border: `1.5px solid ${GOLD}55`,
+                          color: GOLD, fontSize: 10, fontWeight: 800,
+                          display: "flex", alignItems: "center", justifyContent: "center",
+                          flexShrink: 0, marginTop: 1,
+                        }}>{i + 1}</div>
+                        <div style={{ fontSize: 13, color: "#bbb", lineHeight: 1.65 }}>{step}</div>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+
+                {/* Avoid */}
+                <div style={{
+                  background: "#1a0a0a", border: "1px solid #3a1a1a",
+                  borderRadius: 8, padding: "12px 14px",
+                  display: "flex", gap: 10, alignItems: "flex-start",
+                }}>
+                  <div style={{ fontSize: 16, flexShrink: 0, marginTop: 1 }}>⚠️</div>
+                  <div>
+                    <div style={{ fontSize: 9, color: "#c0392b", fontWeight: 700, letterSpacing: 2, marginBottom: 4 }}>AVOID</div>
+                    <div style={{ fontSize: 12, color: "#c0392b", lineHeight: 1.65, opacity: 0.9 }}>{detail.avoid}</div>
+                  </div>
+                </div>
+              </>
+            )}
           </div>
           <div style={{ background: CARD, border: `1px solid ${BORDER}`, borderRadius: 10, padding: 20, marginBottom: 14 }}>
             <div style={{ fontSize: 10, color: "#666", fontWeight: 700, letterSpacing: 2, marginBottom: 14 }}>COMPLETION</div>
