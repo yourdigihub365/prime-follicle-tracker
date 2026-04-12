@@ -527,13 +527,13 @@ const HAIRSTYLE_DB = {
 
   Round: [
     {
-      name: "High Fade + Textured Top",
-      desc: "Tight close sides with messy upward texture on top. Adds height and creates the illusion of a longer face.",
-      barberScript: "I want a high fade — start the fade high up, close at the bottom, keep the top long enough to push up with texture. Round face so I need the height.",
+      name: "High Textured Crop",
+      desc: "Short, tightly tapered sides with messy upward texture on top. Adds height and creates the illusion of a longer face without a skin fade.",
+      barberScript: "I want a high textured crop — taper the sides tight without a skin fade, keep the top long enough to push up with texture and work it upward. Round face so I need the height.",
       products: ["Matte clay pushed upward", "Light spray to lock the height"],
       tags: ["1A","1B","1C","2A"],
       length: "short",
-      searchQuery: "high fade textured top haircut men round face",
+      searchQuery: "high textured crop haircut men round face",
     },
     {
       name: "Angular Fringe",
@@ -596,7 +596,7 @@ const HAIRSTYLE_DB = {
       products: ["Pomade or clay blown forward and upward", "Light hairspray"],
       tags: ["1A","1B","1C","2A"],
       length: "medium",
-      searchQuery: "quiff high fade haircut men",
+      searchQuery: "quiff haircut men volume round face",
     },
     {
       name: "Bro Flow",
@@ -640,7 +640,7 @@ const HAIRSTYLE_DB = {
     {
       name: "Short Taper",
       desc: "Neat, close-cut sides that taper gradually. Keeps the jaw from looking even wider.",
-      barberScript: "I want a short taper — gradual fade, not a harsh high skin fade. Keep the top medium length with some texture. Square face.",
+      barberScript: "I want a short taper — taper the sides gradually with scissors, no skin fade or razor. Keep the top medium length with some texture. Square face.",
       products: ["Light matte clay", "Comb for top direction"],
       tags: ["1A","1B","1C"],
       length: "short",
@@ -722,13 +722,13 @@ const HAIRSTYLE_DB = {
       searchQuery: "side part haircut men heart face",
     },
     {
-      name: "Textured Crop with Low Fade",
-      desc: "Short textured top with a low fade that leaves fullness on the sides. Keeps width near the jaw.",
-      barberScript: "I want a textured crop with a low fade — don't take the fade too high. Keep fullness at the sides around jaw level. Heart face.",
+      name: "Textured Crop with Fuller Sides",
+      desc: "Short textured top with tapered sides that keep fullness and width near the jaw — no skin fade, so hair remains fuller where the face is narrowest.",
+      barberScript: "I want a textured crop — taper the sides but keep them full, especially around jaw level. No skin fade. Heart face so I need width at the bottom not taken away.",
       products: ["Matte clay", "Sea salt spray"],
       tags: ["1A","1B","1C","2A"],
       length: "short",
-      searchQuery: "textured crop low fade men",
+      searchQuery: "textured crop fuller sides men heart face",
     },
     {
       name: "Long Fringe",
@@ -817,7 +817,7 @@ const HAIRSTYLE_DB = {
     {
       name: "Classic Taper",
       desc: "Gradual taper on the sides with clean structured top. Keeps focus on the overall shape rather than the cheekbones.",
-      barberScript: "I want a classic taper — gradual, not a hard fade. Clean and structured on top. Diamond face so nothing too tight on the sides.",
+      barberScript: "I want a classic taper — scissors taper on the sides, gradual and soft. No skin fade or hard edge. Clean and structured on top. Diamond face so nothing too tight on the sides.",
       products: ["Light pomade", "Comb for clean direction"],
       tags: ["1A","1B","1C"],
       length: "short",
@@ -1655,7 +1655,7 @@ export default function App() {
               {(hairType === "1A" || hairType === "1B") && " I have fine hair — please avoid too short on top, I need length to style it."}
               {hairType === "1C" && " My hair is thick — remove weight, point-cut the ends, do not blunt-cut."}
               {hairType.startsWith("2") && " Do not use thinning shears. Work with the wave pattern, not against it."}
-              {hairType.startsWith("3") && " Do not thin it or use thinning shears. Work with the curl pattern. No fades."}
+              {hairType.startsWith("3") && " Do not thin it or use thinning shears. Work with the curl pattern. No fades or skin tapers."}
               {" "}Can I show you a reference photo?"
             </div>
           </div>
